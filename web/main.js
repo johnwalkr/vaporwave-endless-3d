@@ -350,7 +350,13 @@ const keys = new Set();
 let hudT = 0;
 const eyeTest = params.has('eyetest');
 const HEAD_LOOK = 30 * Math.PI / 180; // how far the head-look buttons turn the view
-let lookHeld = ''; // head-look arrow held with the pointer: 'U', 'D', 'L', 'R'
+const look = { x: 0, y: 0 }; // latched head look: x -1 left / 1 right, y -1 down / 1 up
+const LOOK_DIRS = { U: ['y', 1, 'KeyI'], D: ['y', -1, 'KeyK'], L: ['x', -1, 'KeyJ'], R: ['x', 1, 'KeyL'] };
+// the same direction again releases it, the opposite one swaps over
+function lookToggle(d) {
+  const [axis, v] = LOOK_DIRS[d];
+  look[axis] = look[axis] === v ? 0 : v;
+}
 const fakeHead = { yaw: 0, pitch: 0 }; // ?eyetest: the buttons turn the fake headset
 
 function resizeCanvas() {
@@ -367,11 +373,9 @@ function flatFrame(t) {
   ve3d.strafe((keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0));
   const sp = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
   if (sp) ve3d.speed(sp * dt * 0.6);
-  // head look: the on-screen arrows or I/J/K/L turn the view 30 degrees, like a headset
-  const lookOn = { U: keys.has('KeyI') || lookHeld === 'U', D: keys.has('KeyK') || lookHeld === 'D',
-    L: keys.has('KeyJ') || lookHeld === 'L', R: keys.has('KeyL') || lookHeld === 'R' };
-  const headX = (lookOn.R ? 1 : 0) - (lookOn.L ? 1 : 0), headY = (lookOn.U ? 1 : 0) - (lookOn.D ? 1 : 0);
-  for (const d in lookOn) $('look' + d).classList.toggle('on', lookOn[d]);
+  // head look: the on-screen arrows or I/J/K/L latch the view 30 degrees round, like a headset
+  const headX = look.x, headY = look.y;
+  for (const d in LOOK_DIRS) $('look' + d).classList.toggle('on', look[LOOK_DIRS[d][0]] === LOOK_DIRS[d][1]);
   ve3d.headLook(headX, headY);
   if (eyeTest) { // the fake headset eases its head towards the same 30 degrees
     const k = Math.min(1, dt * 6);
@@ -508,15 +512,12 @@ function setupInput() {
     if (e.code === 'Tab') { e.preventDefault(); ve3d.newScene(); }
     if (e.code === 'Space') { e.preventDefault(); ve3d.toggleSpace(); }
     if (e.code === 'KeyC') ve3d.recolour();
+    if (!e.repeat) for (const d in LOOK_DIRS) if (e.code === LOOK_DIRS[d][2]) lookToggle(d);
     if (e.code === 'KeyO' || e.code === 'Escape') toggleMenu();
   });
   window.addEventListener('keyup', (e) => keys.delete(e.code));
-  window.addEventListener('blur', () => { keys.clear(); lookHeld = ''; });
-  for (const d of ['U', 'D', 'L', 'R']) {
-    const b = $('look' + d);
-    b.addEventListener('pointerdown', (e) => { e.preventDefault(); lookHeld = d; b.setPointerCapture(e.pointerId); });
-    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => { if (lookHeld === d) lookHeld = ''; });
-  }
+  window.addEventListener('blur', () => keys.clear());
+  for (const d in LOOK_DIRS) $('look' + d).addEventListener('pointerdown', (e) => { e.preventDefault(); lookToggle(d); });
   window.addEventListener('pagehide', saveSettings);
   $('bNew').onclick = () => ve3d.newScene();
   $('bSpace').onclick = () => ve3d.toggleSpace();
