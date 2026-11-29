@@ -110,6 +110,7 @@ func main() {
 		return js.ValueOf([]any{addr(audioL), addr(audioR)})
 	})
 	set("look", func(a []js.Value) any { app.Look(f32(a[0]), f32(a[1])); return nil })
+	set("headLook", func(a []js.Value) any { app.HeadLook(f32(a[0]), f32(a[1])); return nil })
 	set("strafe", func(a []js.Value) any { app.SetStrafe(f32(a[0])); return nil })
 	set("speed", func(a []js.Value) any { app.Speed(f32(a[0])); return nil })
 	set("tap", func(a []js.Value) any { app.Tap(f32(a[0]), f32(a[1])); return nil })

@@ -290,7 +290,13 @@ type Player struct {
 	YawT, PitchT float32
 	Roll         float32
 	Rings        []Ring
+	// HeadX, HeadY (-1..1) turn the view like a headset would: right/up by
+	// up to HeadLookMax. While either is set they replace YawT and PitchT.
+	HeadX, HeadY float32
 }
+
+// HeadLookMax is how far the head-look buttons turn the view (30 degrees).
+const HeadLookMax = 30 * math.Pi / 180
 
 func (p *Player) Update(dt float32, dir float32, sc *Scene) {
 	p.VX += (dir*14 - p.VX) * clamp01(dt*4)
@@ -305,8 +311,12 @@ func (p *Player) Update(dt float32, dir float32, sc *Scene) {
 		}
 	}
 	k := clamp01(dt * 6)
-	p.Yaw += (p.YawT - p.Yaw) * k
-	p.Pitch += (p.PitchT - p.Pitch) * k
+	yawT, pitchT := p.YawT, p.PitchT
+	if p.HeadX != 0 || p.HeadY != 0 {
+		yawT, pitchT = clampf(p.HeadX, -1, 1)*HeadLookMax, clampf(p.HeadY, -1, 1)*HeadLookMax
+	}
+	p.Yaw += (yawT - p.Yaw) * k
+	p.Pitch += (pitchT - p.Pitch) * k
 	p.Roll += (-p.VX*0.012 - p.Roll) * k
 	if p.H == 0 {
 		p.H = sc.CamH
