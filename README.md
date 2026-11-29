@@ -98,7 +98,7 @@ Settings are saved in the app's Documents folder.
 
 ---
 
-## How it was made
+## How this was made
 
 Vaporwave Endless 3D was written with Claude (Anthropic's AI model). The scene, music and camera code is shared Go (the same code as the Windows version); iOS gets it as a static library, and a small Swift app draws it with Metal and plays the audio.
 
@@ -177,3 +177,7 @@ Every push builds the Go core for iOS and compiles the app for the simulator on 
 ## Notes
 
 - Scene and planet names are generated or written for this project. The eight non-solar-system worlds are original designs.
+
+---
+
+*Detailed logs of this work, called AInotes, are kept and are available on request.*
