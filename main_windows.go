@@ -89,7 +89,6 @@ const (
 	wmTimer         = 0x0113
 	wmMouseMove     = 0x0200
 	wmLButtonDown   = 0x0201
-	wmLButtonUp     = 0x0202
 	wmRButtonDown   = 0x0204
 	wmMouseWheel    = 0x020A
 	wmEnterSizeMove = 0x0231
@@ -203,7 +202,8 @@ type App struct {
 	keys       [256]bool
 	mx, my     float32
 	mouseSeen  bool
-	lookHeld   int       // head-look arrow held with the mouse: 1 up, 2 down, 3 left, 4 right
+	lookX      int       // latched head look: -1 left, 1 right
+	lookY      int       // -1 down, 1 up
 	lookBtns   [4][4]int // their rectangles (x0, y0, x1, y1) in image pixels; zero when hidden
 	start      time.Time
 	last       float64
@@ -843,21 +843,10 @@ func (a *App) frame() {
 		a.pl.YawT = (a.mx/float32(a.cw) - 0.5) * 2 * 1.15
 		a.pl.PitchT = (0.5-a.my/float32(a.ch))*2*0.5 + 0.02
 	}
-	// head look: the on-screen arrows or I/J/K/L turn the view 30 degrees, like a headset
+	// head look: the on-screen arrows or I/J/K/L latch the view 30 degrees round, like a headset
 	a.pl.HeadX, a.pl.HeadY = 0, 0
 	if a.game == nil && !a.menu {
-		if a.keys['I'] || a.lookHeld == 1 {
-			a.pl.HeadY++
-		}
-		if a.keys['K'] || a.lookHeld == 2 {
-			a.pl.HeadY--
-		}
-		if a.keys['J'] || a.lookHeld == 3 {
-			a.pl.HeadX--
-		}
-		if a.keys['L'] || a.lookHeld == 4 {
-			a.pl.HeadX++
-		}
+		a.pl.HeadX, a.pl.HeadY = float32(a.lookX), float32(a.lookY)
 	}
 	a.pl.Update(float32(dt), dir, a.sc)
 	for len(a.pl.Rings) > 0 && now-a.pl.Rings[0].T0 > 2.5 {
@@ -983,7 +972,7 @@ func (a *App) hud(now, beat float64) {
 			"TAB  new scene + new track     SPACE  vaporwave <-> space travel",
 			"W/S  tape speed (music + travel)     A/D  strafe",
 			"MOUSE  look     CLICK  pulse + chime     WHEEL  altitude",
-			"I/J/K/L or the arrows on screen  turn your head 30° (headset test)",
+			"I/J/K/L or the arrows on screen  turn your head 30° (again: look ahead)",
 			"RIGHT CLICK  recolour    R  reset    M  mute    P  screenshot",
 			"ENTER  game mode: fly a ship through rings with WASD",
 			"O  settings    G  GPU/CPU    F2  FPS counter    F  fullscreen",
@@ -1006,8 +995,30 @@ func (a *App) hud(now, beat float64) {
 	}
 }
 
-// drawLook draws the head-look arrows (bottom right): hold one, or I/J/K/L,
-// to turn the view 30 degrees that way, as a stand-in for a VR headset.
+// lookToggle latches the head look one way (1 up, 2 down, 3 left, 4 right);
+// the same direction again releases it, the opposite one swaps over.
+func (a *App) lookToggle(i int) {
+	p, v := &a.lookY, 1
+	if i >= 3 {
+		p = &a.lookX
+	}
+	if i == 2 || i == 3 {
+		v = -1
+	}
+	if *p == v {
+		v = 0
+	}
+	*p = v
+}
+
+// lookOn reports whether head-look direction i (1..4) is latched.
+func (a *App) lookOn(i int) bool {
+	return i == 1 && a.lookY > 0 || i == 2 && a.lookY < 0 || i == 3 && a.lookX < 0 || i == 4 && a.lookX > 0
+}
+
+// drawLook draws the head-look arrows (bottom right): click one, or press
+// I/J/K/L, to turn the view 30 degrees that way and keep it there, as a
+// stand-in for a VR headset; the same arrow again looks ahead.
 func (a *App) drawLook() {
 	W, H := a.iw, a.ih
 	s := func(v int) int { return v * H / 600 }
@@ -1015,12 +1026,10 @@ func (a *App) drawLook() {
 	x1, yb := W-s(24), H-s(24)-b
 	col := func(c int) int { return x1 - (3-c)*b - (2-c)*g }
 	spots := [4][2]int{{col(1), yb - b - g}, {col(1), yb}, {col(0), yb}, {col(2), yb}} // up, down, left, right
-	keys := [4]byte{'I', 'K', 'J', 'L'}
 	for i, p := range spots {
 		a.lookBtns[i] = [4]int{p[0], p[1], p[0] + b, p[1] + b}
-		on := a.lookHeld == i+1 || a.keys[keys[i]]
 		strength, tc := uint32(150), uint32(0xFFFFFF)
-		if on {
+		if a.lookOn(i + 1) {
 			strength, tc = 215, 0xFFFF00 // cyan (0x00BBGGRR)
 		}
 		a.darkRect(p[0], p[1], p[0]+b, p[1]+b, strength)
@@ -1449,6 +1458,11 @@ func (a *App) keyPress(vk uintptr) {
 	case 'R':
 		a.rateT = 1
 		a.pl.X, a.pl.H = 0, a.sc.CamH
+		a.lookX, a.lookY = 0, 0
+	case 'I', 'K', 'J', 'L': // head look, latched
+		if a.game == nil && !a.menu {
+			a.lookToggle(map[uintptr]int{'I': 1, 'K': 2, 'J': 3, 'L': 4}[vk])
+		}
 	case 'F', 0x7A: // F11
 		a.toggleFullscreen()
 	case 'P':
@@ -1491,17 +1505,10 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 	case wmKillFocus:
 		if isMain {
 			a.keys = [256]bool{}
-			a.lookHeld = 0
 		}
 	case wmMouseMove:
 		a.mx, a.my = float32(int16(lp)), float32(int16(lp>>16))
 		a.mouseSeen = true
-		if wp&1 == 0 { // left button no longer down (released outside the window)
-			a.lookHeld = 0
-		}
-		return 0
-	case wmLButtonUp:
-		a.lookHeld = 0
 		return 0
 	case wmLButtonDown, wmRButtonDown:
 		pSetFocus.Call(a.hwnd)
@@ -1519,7 +1526,7 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 		}
 		if uint32(msg) == wmLButtonDown && a.game == nil {
 			if i := a.lookHit(x, y); i != 0 {
-				a.lookHeld = i
+				a.lookToggle(i)
 				return 0
 			}
 		}
