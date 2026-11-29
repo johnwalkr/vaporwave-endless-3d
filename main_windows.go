@@ -89,6 +89,7 @@ const (
 	wmTimer         = 0x0113
 	wmMouseMove     = 0x0200
 	wmLButtonDown   = 0x0201
+	wmLButtonUp     = 0x0202
 	wmRButtonDown   = 0x0204
 	wmMouseWheel    = 0x020A
 	wmEnterSizeMove = 0x0231
@@ -202,6 +203,8 @@ type App struct {
 	keys       [256]bool
 	mx, my     float32
 	mouseSeen  bool
+	lookHeld   int       // head-look arrow held with the mouse: 1 up, 2 down, 3 left, 4 right
+	lookBtns   [4][4]int // their rectangles (x0, y0, x1, y1) in image pixels; zero when hidden
 	start      time.Time
 	last       float64
 	sceneStart float64
@@ -840,6 +843,22 @@ func (a *App) frame() {
 		a.pl.YawT = (a.mx/float32(a.cw) - 0.5) * 2 * 1.15
 		a.pl.PitchT = (0.5-a.my/float32(a.ch))*2*0.5 + 0.02
 	}
+	// head look: the on-screen arrows or I/J/K/L turn the view 30 degrees, like a headset
+	a.pl.HeadX, a.pl.HeadY = 0, 0
+	if a.game == nil && !a.menu {
+		if a.keys['I'] || a.lookHeld == 1 {
+			a.pl.HeadY++
+		}
+		if a.keys['K'] || a.lookHeld == 2 {
+			a.pl.HeadY--
+		}
+		if a.keys['J'] || a.lookHeld == 3 {
+			a.pl.HeadX--
+		}
+		if a.keys['L'] || a.lookHeld == 4 {
+			a.pl.HeadX++
+		}
+	}
 	a.pl.Update(float32(dt), dir, a.sc)
 	for len(a.pl.Rings) > 0 && now-a.pl.Rings[0].T0 > 2.5 {
 		a.pl.Rings = a.pl.Rings[1:]
@@ -964,6 +983,7 @@ func (a *App) hud(now, beat float64) {
 			"TAB  new scene + new track     SPACE  vaporwave <-> space travel",
 			"W/S  tape speed (music + travel)     A/D  strafe",
 			"MOUSE  look     CLICK  pulse + chime     WHEEL  altitude",
+			"I/J/K/L or the arrows on screen  turn your head 30° (headset test)",
 			"RIGHT CLICK  recolour    R  reset    M  mute    P  screenshot",
 			"ENTER  game mode: fly a ship through rings with WASD",
 			"O  settings    G  GPU/CPU    F2  FPS counter    F  fullscreen",
@@ -978,9 +998,49 @@ func (a *App) hud(now, beat float64) {
 	if a.toast != "" && now-a.toastT < 7 {
 		a.textS(a.fSmall, W/2, H-s(120), 0x80E0FF, 6, a.toast) // TA_CENTER
 	}
+	a.lookBtns = [4][4]int{}
 	if a.menu {
 		a.drawMenu()
+	} else if a.game == nil {
+		a.drawLook()
 	}
+}
+
+// drawLook draws the head-look arrows (bottom right): hold one, or I/J/K/L,
+// to turn the view 30 degrees that way, as a stand-in for a VR headset.
+func (a *App) drawLook() {
+	W, H := a.iw, a.ih
+	s := func(v int) int { return v * H / 600 }
+	b, g := s(36), s(4)
+	x1, yb := W-s(24), H-s(24)-b
+	col := func(c int) int { return x1 - (3-c)*b - (2-c)*g }
+	spots := [4][2]int{{col(1), yb - b - g}, {col(1), yb}, {col(0), yb}, {col(2), yb}} // up, down, left, right
+	keys := [4]byte{'I', 'K', 'J', 'L'}
+	for i, p := range spots {
+		a.lookBtns[i] = [4]int{p[0], p[1], p[0] + b, p[1] + b}
+		on := a.lookHeld == i+1 || a.keys[keys[i]]
+		strength, tc := uint32(150), uint32(0xFFFFFF)
+		if on {
+			strength, tc = 215, 0xFFFF00 // cyan (0x00BBGGRR)
+		}
+		a.darkRect(p[0], p[1], p[0]+b, p[1]+b, strength)
+		a.textS(a.fMed, p[0]+b/2, p[1]+(b-s(20))/2, tc, 6, string([]rune("↑↓←→")[i]))
+	}
+	a.textS(a.fSmall, col(1)+b/2, yb-b-g-s(18), 0xFFE0FF, 6, "HEAD 30°")
+}
+
+// lookHit returns which head-look arrow (1..4) is at client position cx, cy, or 0.
+func (a *App) lookHit(cx, cy int) int {
+	if a.cw == 0 || a.ch == 0 {
+		return 0
+	}
+	x, y := cx*a.iw/a.cw, cy*a.ih/a.ch
+	for i, r := range a.lookBtns {
+		if x >= r[0] && x < r[2] && y >= r[1] && y < r[3] {
+			return i + 1
+		}
+	}
+	return 0
 }
 
 // ---- game mode ------------------------------------------------------------------
@@ -1431,10 +1491,17 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 	case wmKillFocus:
 		if isMain {
 			a.keys = [256]bool{}
+			a.lookHeld = 0
 		}
 	case wmMouseMove:
 		a.mx, a.my = float32(int16(lp)), float32(int16(lp>>16))
 		a.mouseSeen = true
+		if wp&1 == 0 { // left button no longer down (released outside the window)
+			a.lookHeld = 0
+		}
+		return 0
+	case wmLButtonUp:
+		a.lookHeld = 0
 		return 0
 	case wmLButtonDown, wmRButtonDown:
 		pSetFocus.Call(a.hwnd)
@@ -1449,6 +1516,12 @@ func wndProc(hwnd, msg, wp, lp uintptr) uintptr {
 			}
 			a.menuClick(x, y, d)
 			return 0
+		}
+		if uint32(msg) == wmLButtonDown && a.game == nil {
+			if i := a.lookHit(x, y); i != 0 {
+				a.lookHeld = i
+				return 0
+			}
 		}
 		if uint32(msg) == wmRButtonDown {
 			if !a.sc.Space {
