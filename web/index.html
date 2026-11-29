@@ -25,6 +25,14 @@
   #status { font-size: 12px; opacity: .7; min-height: 1.4em; }
   #bar { position: fixed; right: 16px; bottom: 14px; display: flex; gap: 10px; }
   #bar button { font: inherit; font-size: 13px; color: #fff; background: #0008; border: 1px solid #fff5; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  #look { position: fixed; right: 16px; bottom: 64px; display: grid; grid-template-columns: repeat(3, 40px); gap: 4px;
+    justify-items: stretch; text-align: center; font-size: 11px; text-shadow: 1px 1px 2px #000; }
+  #look span { grid-column: 1 / 4; }
+  #look button { font: inherit; font-size: 18px; height: 40px; color: #fff; background: #0008; border: 1px solid #fff5;
+    border-radius: 10px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #look button.on { color: #0ff; border-color: #0ff; background: #000c; }
+  #lookU { grid-column: 2; }
+  #lookL { grid-column: 1; }
   #menu { position: fixed; right: 16px; top: 16px; bottom: 64px; width: min(460px, 92vw); overflow: auto; background: #0b0217ee;
     border: 1px solid #ff71ce88; border-radius: 14px; padding: 8px 14px; display: none; }
   #menu h3 { margin: 14px 0 6px; font-size: 12px; letter-spacing: 2px; color: #01cdfe; }
@@ -43,6 +51,11 @@
 <div id="bar" class="hidden">
   <button id="bNew">New scene</button><button id="bSpace">Space / vaporwave</button>
   <button id="bVR" class="hidden">Enter VR</button><button id="bMenu">Settings</button>
+</div>
+<div id="look" class="hidden">
+  <span>HEAD 30°</span>
+  <button id="lookU" title="Look up (I)">↑</button>
+  <button id="lookL" title="Look left (J)">←</button><button id="lookD" title="Look down (K)">↓</button><button id="lookR" title="Look right (L)">→</button>
 </div>
 <div id="menu"></div>
 <div id="start">

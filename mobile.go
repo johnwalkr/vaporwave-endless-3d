@@ -147,6 +147,10 @@ func (m *Mobile) Look(dx, dy float32) {
 	m.pl.PitchT = clampf(m.pl.PitchT-dy*1.2, -0.5, 0.55)
 }
 
+// HeadLook turns the view like a headset would while held: x right, y up
+// (-1..1), up to HeadLookMax (30 degrees). 0, 0 returns to the normal camera.
+func (m *Mobile) HeadLook(x, y float32) { m.pl.HeadX, m.pl.HeadY = clampf(x, -1, 1), clampf(y, -1, 1) }
+
 // SetStrafe moves sideways while held (-1..1).
 func (m *Mobile) SetStrafe(v float32) { m.strafe = clampf(v, -1, 1) }
 
