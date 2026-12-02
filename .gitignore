@@ -13,3 +13,5 @@ ios/Generated/
 ios/*.xcodeproj
 ios/Info.plist
 xcuserdata/
+# built by scripts/mac-build.sh
+ios/build/

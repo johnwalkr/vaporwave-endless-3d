@@ -51,9 +51,11 @@ Settings are saved in the app's Documents folder.
 
 ---
 
-## How it was made
+## How this was made
 
-Vaporwave Endless 3D was written with Claude (Anthropic's AI model). The scene, music and camera code is shared Go (the same code as the Windows version); iOS gets it as a static library, and a small Swift app draws it with Metal and plays the audio.
+Vaporwave Endless 3D was made with AI tools. The code, shaders, build scripts and this README were written by Claude (Anthropic's AI model) working through Claude Code. John Walker's part was direction: he asked for each feature, decided what to keep or change, and tries the builds on his own devices.
+
+The scene, music and camera code is shared Go (the same code as the Windows version); iOS gets it as a static library, and a small Swift app draws it with Metal and plays the audio.
 
 ### Architecture
 
@@ -116,6 +118,21 @@ Xcode re-runs `build-go.sh` before every build, so edits to the Go code are pick
 
 If you change any shader in `gl.go`, regenerate the Metal shaders with `UPDATE_SHADERS=1 go test -run TestMetalShaders .`
 
+### One step: build and install on the iPhone
+
+Once Xcode is signed in to your Apple ID (**Xcode → Settings → Accounts**), the whole thing can be done from Terminal, with the iPhone plugged in and unlocked:
+
+```sh
+cd vaporwave-endless-3d
+sh scripts/mac-build.sh
+```
+
+The script gets the latest code, builds the Go core, generates the Xcode project, builds and signs the app, packs it as `ios/build/VaporwaveEndless3D.ipa` and installs it on the phone. It then says whether each step worked. The full build output goes to `vaporwave-build.log` in the iCloud Drive folder `macos-logs`.
+
+- The phone is found by name, `jphone` by default. For another phone: `VE3D_PHONE="My iPhone" sh scripts/mac-build.sh`
+- The signing team is read from the "Apple Development" certificate in the Mac's keychain. To name it yourself: `VE3D_TEAM=ABCDE12345 sh scripts/mac-build.sh`
+- An app signed with a free Apple ID stops opening after 7 days. Run the script again to renew it; settings on the phone are kept.
+
 ### Automatic builds
 
 Every push builds the Go core for iOS and compiles the app for the simulator on a GitHub macOS runner (`.github/workflows/build.yml`), so compile errors show up in the repository's **Actions** tab.
@@ -130,3 +147,7 @@ Every push builds the Go core for iOS and compiles the app for the simulator on 
 ## Notes
 
 - Scene and planet names are generated or written for this project. The eight non-solar-system worlds are original designs.
+
+---
+
+*Detailed logs of this work, called AInotes, are kept and are available on request.*
