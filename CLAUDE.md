@@ -19,4 +19,5 @@ This branch is the native iOS app. The Windows program is on `main`; they are ma
 - `Shaders.metal` is generated from the GLSL in `gl.go`: after changing shaders run `UPDATE_SHADERS=1 go test -run TestMetalShaders .`
 - C API check on Linux: `go build -buildmode=c-archive -o /tmp/libve3d.a ./capi`.
 - Swift and Metal can't be compiled here; the GitHub Actions workflow builds the app for the simulator on macOS. Ask the owner to build in Xcode for anything that needs a device.
+- `sh scripts/mac-build.sh` on the Mac does everything in one step: pull, Go core, XcodeGen, signed build, IPA in `ios/build/`, install on the plugged-in iPhone. It cannot be run or tested from Windows or Linux.
 - Linux harness: `go build -o ve3d_test ./cmd/ve3d-test && ./ve3d_test -h`; `-gpu` compares OpenGL with the CPU renderer.
