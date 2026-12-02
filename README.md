@@ -94,20 +94,37 @@ The scene, music and camera code is shared Go (the same code as the Windows vers
 | `ios/project.yml`, `ios/setup.sh`, `ios/build-go.sh` | Xcode project spec (XcodeGen) and build scripts. |
 | `game.go`, `game_draw.go` | Game mode from the Windows version. Not used by the iOS app; kept so shared code merges cleanly. |
 | `main_other.go`, `cmd/ve3d-test` | Linux test harness: renders scenes to PNG and audio to WAV, compares the GPU and CPU renderers. |
+| `icon.go`, `cmd/icon` | Draws the app icon with the app's own renderer (see below). |
 
 ---
 
 ## A 1.1 MB app
 
-The whole iPhone app, as an installable IPA, is **1.1 MB** (1,146,734 bytes, built 2 December 2026 with `scripts/mac-build.sh`). That is smaller than a single photo, for endless 3D scenes with a soundtrack that never repeats.
+Before it had an icon, the whole iPhone app, as an installable IPA, was **1.1 MB** (1,146,734 bytes, built 2 December 2026 with `scripts/mac-build.sh`). That is smaller than a single photo, for endless 3D scenes with a soundtrack that never repeats. The icon, added afterwards, is a picture and makes the app larger; the size with the icon has not been measured yet.
 
 It is that small because the app contains almost nothing but code. Everything you see and hear is computed while it runs:
 
-- **No assets.** There are no textures, 3D models, audio samples, music files or fonts in the app, and not even an icon image. Terrain, props, planets, skies and every note of the music are generated from a scene number.
+- **No assets, except the icon.** There are no textures, 3D models, audio samples, music files or fonts in the app. Terrain, props, planets, skies and every note of the music are generated from a scene number.
 - **Little code.** The shared Go core is about 7,700 lines, the Swift app about 550 lines in four files, and the Metal shaders about 400 lines.
 - **Nothing bundled from Apple.** Metal, SwiftUI, the audio engine and the Swift runtime are part of iOS; the app only links to them.
 - **One processor type, unused code removed.** The app is built for arm64 only, and the Release build strips symbols and drops code that is never called.
 - **Compressed.** An IPA is a zip file. Once installed, the app takes up somewhat more than the download.
+
+### The icon
+
+The icon is the one picture in the app, and the app drew it itself: it is a frame from the same renderer, showing the game's ship flying down a neon valley of palm trees towards a striped sun and a far-off city, with the VHS effects on. It is kept as `ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png`. To draw it again, or try another scene (`-h` lists the options):
+
+```sh
+go run ./cmd/icon -out ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+```
+
+**How it was picked.** The icon was chosen from pictures the app drew, in three rounds:
+
+1. Claude rendered 36 random scenes with the ship in view and picked one by eye, then moved the camera up and closer so the ship's shape is clear when the icon is small.
+2. John asked to choose for himself. Claude made a numbered sheet of 12 candidates: other scenes, more and less VHS tracking distortion, the ship from further away, and one on the moon's surface. John chose the pink sky, yellow sun and cyan grid, with no tracking distortion.
+3. John asked for 12 more in those colours, each with scenery from a different random scene (palm trees or columns, gates of different shapes, plain or striped suns, a city). He chose the one with palm trees, a striped sun and a city on the horizon.
+
+So the icon is the scenery of scene 46 drawn in the colours of scene 11, which are the defaults of `cmd/icon`.
 
 ---
 

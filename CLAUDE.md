@@ -20,4 +20,5 @@ This branch is the native iOS app. The Windows program is on `main`; they are ma
 - C API check on Linux: `go build -buildmode=c-archive -o /tmp/libve3d.a ./capi`.
 - Swift and Metal can't be compiled here; the GitHub Actions workflow builds the app for the simulator on macOS. Ask the owner to build in Xcode for anything that needs a device.
 - `sh scripts/mac-build.sh` on the Mac does everything in one step: pull, Go core, XcodeGen, signed build, IPA in `ios/build/`, install on the plugged-in iPhone. It cannot be run or tested from Windows or Linux.
+- The app icon (`ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png`) is a frame from the CPU renderer: `go run ./cmd/icon -out <that file>` (Mac or Linux; `icon.go` holds the picture, the defaults in `cmd/icon` are the committed icon).
 - Linux harness: `go build -o ve3d_test ./cmd/ve3d-test && ./ve3d_test -h`; `-gpu` compares OpenGL with the CPU renderer.
