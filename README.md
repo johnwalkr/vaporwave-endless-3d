@@ -97,6 +97,20 @@ The scene, music and camera code is shared Go (the same code as the Windows vers
 
 ---
 
+## A 1.1 MB app
+
+The whole iPhone app, as an installable IPA, is **1.1 MB** (1,146,734 bytes, built 2 December 2026 with `scripts/mac-build.sh`). That is smaller than a single photo, for endless 3D scenes with a soundtrack that never repeats.
+
+It is that small because the app contains almost nothing but code. Everything you see and hear is computed while it runs:
+
+- **No assets.** There are no textures, 3D models, audio samples, music files or fonts in the app, and not even an icon image. Terrain, props, planets, skies and every note of the music are generated from a scene number.
+- **Little code.** The shared Go core is about 7,700 lines, the Swift app about 550 lines in four files, and the Metal shaders about 400 lines.
+- **Nothing bundled from Apple.** Metal, SwiftUI, the audio engine and the Swift runtime are part of iOS; the app only links to them.
+- **One processor type, unused code removed.** The app is built for arm64 only, and the Release build strips symbols and drops code that is never called.
+- **Compressed.** An IPA is a zip file. Once installed, the app takes up somewhat more than the download.
+
+---
+
 ## Building the iOS app
 
 You need a Mac with **Xcode 15 or newer**, **Go 1.24 or newer** and **Homebrew**.
