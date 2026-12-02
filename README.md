@@ -112,7 +112,7 @@ It is that small because the app contains almost nothing but code. Everything yo
 
 ### The icon
 
-The icon is the one picture in the app, and the app drew it itself: it is a frame from the same renderer, showing the game's ship flying down a neon valley of palm trees towards a striped sun and a far-off city, with the VHS effects on. It is kept as `ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png`. To draw it again, or try another scene (`-h` lists the options):
+The icon is the one picture in the app, and the app drew it itself: it is a frame from the same renderer, showing the game's ship flying down a neon valley of palm trees towards a striped sun and a far-off city, with the VHS effects on. It is kept as `ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png`. That one file is 1.3 MB (1,324,921 bytes): the picture of the app is bigger than the whole app was without it. To draw it again, or try another scene (`-h` lists the options):
 
 ```sh
 go run ./cmd/icon -out ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png
@@ -158,7 +158,7 @@ cd vaporwave-endless-3d
 sh scripts/mac-build.sh
 ```
 
-The script gets the latest code, builds the Go core, generates the Xcode project, builds and signs the app, packs it as `ios/build/VaporwaveEndless3D.ipa` and installs it on the phone. It then says whether each step worked. The full build output goes to `vaporwave-build.log` in the iCloud Drive folder `macos-logs`.
+The script gets the latest code, builds the Go core, generates the Xcode project, builds and signs the app, packs it as `ios/build/VaporwaveEndless3D.ipa` and installs it on the phone. It then says whether each step worked. The full build output goes to `build.log`, and the install result to `install.log`, in the iCloud Drive folder `macos-logs/vaporwave-endless-3d`.
 
 - The phone is found by name, `jphone` by default. For another phone: `VE3D_PHONE="My iPhone" sh scripts/mac-build.sh`
 - The signing team is read from the "Apple Development" certificate in the Mac's keychain. To name it yourself: `VE3D_TEAM=ABCDE12345 sh scripts/mac-build.sh`
