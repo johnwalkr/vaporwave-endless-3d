@@ -98,11 +98,11 @@ The scene, music and camera code is shared Go (the same code as the Windows vers
 
 ---
 
-## A 1.1 MB app
+## 1.1 MB of app, 4.4 MB of icon
 
-Before it had an icon, the whole iPhone app, as an installable IPA, was **1.1 MB** (1,146,734 bytes, built 2 December 2026 with `scripts/mac-build.sh`). That is smaller than a single photo, for endless 3D scenes with a soundtrack that never repeats. The icon, added afterwards, is a picture and makes the app larger; the size with the icon has not been measured yet.
+Before it had an icon, the whole iPhone app, as an installable IPA, was **1.1 MB** (1,146,734 bytes, built 2 December 2026 with `scripts/mac-build.sh`). That is smaller than a single photo, for endless 3D scenes with a soundtrack that never repeats. The icon, added afterwards, is a picture, and with it the IPA is **5.6 MB** (5,557,958 bytes, built the same day). So about four fifths of the download is now the icon, and everything that draws the scenes and plays the music is the remaining fifth.
 
-It is that small because the app contains almost nothing but code. Everything you see and hear is computed while it runs:
+The app itself is that small because it contains almost nothing but code. Everything you see and hear is computed while it runs:
 
 - **No assets, except the icon.** There are no textures, 3D models, audio samples, music files or fonts in the app. Terrain, props, planets, skies and every note of the music are generated from a scene number.
 - **Little code.** The shared Go core is about 7,700 lines, the Swift app about 550 lines in four files, and the Metal shaders about 400 lines.
@@ -112,7 +112,7 @@ It is that small because the app contains almost nothing but code. Everything yo
 
 ### The icon
 
-The icon is the one picture in the app, and the app drew it itself: it is a frame from the same renderer, showing the game's ship flying down a neon valley of palm trees towards a striped sun and a far-off city, with the VHS effects on. It is kept as `ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png`. That one file is 1.3 MB (1,324,921 bytes): the picture of the app is bigger than the whole app was without it. To draw it again, or try another scene (`-h` lists the options):
+The icon is the one picture in the app, and the app drew it itself: it is a frame from the same renderer, showing the game's ship flying down a neon valley of palm trees towards a striped sun and a far-off city, with the VHS effects on. It is kept as `ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png`. That one file is 1.3 MB (1,324,921 bytes): the picture of the app is bigger than the whole app was without it. Built into the app, it adds about 4.4 MB. To draw it again, or try another scene (`-h` lists the options):
 
 ```sh
 go run ./cmd/icon -out ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png
