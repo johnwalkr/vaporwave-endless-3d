@@ -8,6 +8,10 @@ It runs in the **Meta Quest Browser** using WebXR, so there is nothing to instal
 
 **Play:** <https://johnwalkr.github.io/vaporwave-endless-3d/>
 
+## Status
+
+Quest version: built on every push to this branch, but its web link returns 404 because GitHub Pages is not enabled (bug #1).
+
 ## VR controls
 
 | Controller | Effect |
