@@ -1,10 +1,136 @@
 # Vaporwave Endless 3D
 
-A small Windows program that generates endless 3D vaporwave and space-travel scenes, each with its own procedurally synthesized soundtrack locked to the visuals. Press **Tab** for a new scene and track.
+Vaporwave Endless 3D generates endless 3D vaporwave and space-travel scenes, each with its own synthesized soundtrack locked to the visuals, as a Windows program, an iPhone app and a Meta Quest VR web page.
 
-It is a single ~2.5 MB `.exe` with no installer, no runtime and no external assets: every image and every sound is generated in code while it runs.
+## Summary
 
----
+Every picture and every sound is computed while it runs: there are no textures, models, samples or music files. Ask for a new scene and you get new scenery, new colours and a new track that has never been played before. It is for anyone who wants an endless retro music video that never repeats.
+
+There are three versions. They share one core, written in Go, and each lives on its own branch of this repository:
+
+| Version | Branch | What it is | How to get it |
+| :- | :- | :- | :- |
+| Windows | [`main`](../../tree/main) | A single exe of about 2.5 MB, with a GPU and a CPU renderer and a game mode | Download it from the latest run under **Actions**, or build it with Go |
+| iPhone and iPad | [`ios`](../../tree/ios) | A native app drawn with Metal, with touch controls | Build and install it from a Mac with `sh scripts/mac-build.sh` |
+| Meta Quest | [`quest`](../../tree/quest) | A WebXR page for the Meta Quest Browser, which also plays in a desktop browser | Build it with `web/build.sh`. The public link, <https://johnwalkr.github.io/vaporwave-endless-3d/>, does not work yet (bug #1) |
+
+**You are reading the README on the `main` branch.** This top part, down to the block diagram, is the same on all three branches. Below it, each branch's README has that version's controls, how it works and how to build it.
+
+The Windows program, with the head-look test buttons at the bottom right:
+
+![The Windows program showing a neon grid, columns and a triangle gate under a night sky](docs/screenshots/windows.png)
+
+Game mode in the Windows program:
+
+![Game mode in the Windows program: a ship flying towards a hexagonal ring over a cyan grid](docs/screenshots/windows-game.png)
+
+The Quest version in a desktop browser, in its two-eye test view (`?eyetest`). This is not a capture from a headset:
+
+![The Quest web page drawing the same scene once for each eye, side by side](docs/screenshots/quest-eyetest.png)
+
+*Screenshot to come: the iPhone app showing a vaporwave scene in landscape.*
+
+## Status
+
+The Windows program and the iPhone app work; the Quest version builds but has not been tried on a headset, and its web link returns 404 (bug #1).
+
+| Version | Where it stands |
+| :- | :- |
+| Windows | Works. I ran the build of 29 November 2026 on my PC. Its `-selftest` option crashes part-way (bug #4); normal use is not affected. |
+| iPhone and iPad | Works. Built on my Mac and installed on my iPhone on 2 December 2026. Signed with a free Apple ID, so it has to be reinstalled every 7 days. |
+| Meta Quest | Built on every push and checked in a desktop browser only. Not yet tried on a headset. GitHub Pages is not switched on, so the public link returns 404 (bug #1). |
+
+## Requirements
+
+What this project must do. "Shall" means it must be done; "should" means it is preferred and is done where feasible.
+
+How this list works:
+
+- Each requirement is one row: a tick (✓) when I agree it has been checked in the built project, a Δ when I agree it is only partly met, or a D when it is deprecated (no longer wanted); blank while it has not been checked yet; the requirement, with its number and up to two hashtags for sorting; the rationale, which is why the requirement was made; and the rationale for the tick or D, which is how and when it was checked (and, for a Δ, what is still missing), or why and when it was deprecated.
+- The numbers are fixed once given. New requirements are added at the end with the next number. A requirement that is no longer wanted is deprecated: its text is struck through and it is marked D, with the reason and date in its last column, not removed or renumbered.
+- The first table counts the requirements in each state. It is updated whenever a requirement is added or its state changes.
+- The list covers all three versions and is the same on every branch. The hashtags `#windows`, `#ios` and `#quest` mark requirements for one version only.
+- This list was drafted on 8 December 2026 from what the project already does. Nothing is ticked yet, and most rationales are still to be written.
+
+| State | Mark | Requirements |
+| :- | :-: | -: |
+| Checked | ✓ | 0 |
+| Partly met | Δ | 0 |
+| Not checked yet | blank | 15 |
+| Deprecated | D | 0 |
+| **Total** | | **15** |
+
+| Tick | Requirement | Rationale | Rationale for tick or D |
+| :-: | :- | :- | :- |
+|  | **R001** Every version shall generate endless 3D vaporwave scenes and space-travel scenes, and shall give a new scene with a new track when asked. #scenes | *Rationale to come.* |  |
+|  | **R002** Each scene shall have its own generated soundtrack, and the picture shall move in time with the music as it is heard. #music #sync | *Rationale to come.* |  |
+|  | **R003** Every picture and sound shall be generated in code while it runs, with no bundled assets other than an app icon. #size | *Rationale to come.* |  |
+|  | **R004** The music style, drums, tempo, mood and melody shall be selectable in a settings menu, and the settings shall be kept between runs. #music #settings | *Rationale to come.* |  |
+|  | **R005** The Windows version shall be a single exe with no installer, no runtime and no dependencies outside the Go standard library. #windows #size | *Rationale to come.* |  |
+|  | **R006** The Windows version shall draw on the GPU with OpenGL and shall fall back to its CPU renderer when it cannot. #windows | *Rationale to come.* |  |
+|  | **R007** The Windows version shall have a game mode: flying a ship through rings that change the world and the music. #windows #game | *Rationale to come.* |  |
+|  | **R008** The Windows version shall have buttons that turn the view 30 degrees up, down, left and right. #windows #vr | To test the concept of a VR headset. |  |
+|  | **R009** The head-look buttons shall latch: one press turns the view and it stays turned until the button is pressed again. #windows #vr | *Rationale to come.* |  |
+|  | **R010** The iPhone version shall be a native app for iPhone and iPad with touch controls. #ios | *Rationale to come.* |  |
+|  | **R011** One command on the Mac shall build, sign and install the iPhone app, and shall write its logs to my iCloud Drive. #ios #build | The app had stopped opening on my phone, and I wanted one step to put it back, like the script in my jrink-counter project. |  |
+|  | **R012** The iPhone app's icon shall show the game's ship with terrain and the VHS look. #ios #icon | *Rationale to come.* |  |
+|  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | *Rationale to come.* |  |
+|  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | *Rationale to come.* |  |
+|  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | *Rationale to come.* |  |
+
+## Block diagram
+
+Each app or program in this project is one box, with its major functions inside it. The arrows show which apps talk to each other and what passes between them. The shared Go core is compiled into each of the three apps; it is drawn once.
+
+```mermaid
+flowchart LR
+    subgraph CORE["Shared Go core, compiled into every version"]
+        C1["Song generator"]
+        C2["Synthesizer and audio engine"]
+        C3["Scenes, camera and props"]
+        C4["Display list of geometry and shader parameters"]
+        C1 --> C2
+        C1 --> C3
+        C3 --> C4
+    end
+    subgraph WIN["Windows program (main branch)"]
+        W1["Window, keyboard and mouse, settings menu"]
+        W2["OpenGL renderer"]
+        W3["CPU renderer"]
+        W4["Sound output (waveOut)"]
+        W5["Game mode"]
+    end
+    subgraph IOS["iPhone app (ios branch)"]
+        I1["SwiftUI screens and touch gestures"]
+        I2["Metal renderer"]
+        I3["Sound output (AVAudioEngine)"]
+    end
+    subgraph WEB["Quest web page (quest branch)"]
+        Q1["WebXR session and controllers"]
+        Q2["WebGL 2 renderer"]
+        Q3["Sound output (AudioWorklet)"]
+        Q4["Desktop browser fallback"]
+    end
+    HEAD["Meta Quest headset: displays, speakers, tracking, controllers"]
+    MAC["scripts/mac-build.sh on my Mac: build, sign, install"]
+    subgraph CI["GitHub Actions, on every push"]
+        K1["Build the Windows exe"]
+        K2["Compile the iPhone app for the simulator"]
+        K3["Build the web page"]
+    end
+    PAGES[("GitHub Pages, not switched on yet")]
+
+    CORE -- "geometry, shader parameters, audio samples" --> WIN
+    CORE -- "the same, through a C library" --> IOS
+    CORE -- "the same, as WebAssembly" --> WEB
+    HEAD -- "eye poses and controller input" --> Q1
+    Q2 -- "one picture per eye" --> HEAD
+    Q3 -- "sound" --> HEAD
+    MAC -- "signed app, over USB" --> IOS
+    K1 -- "exe to download" --> WIN
+    K3 -- "built page" --> PAGES
+    PAGES -- "the page, opened in a browser" --> WEB
+```
 
 ## Controls
 
@@ -67,11 +193,9 @@ Changing any of these remixes the current track immediately; "New track for this
 
 Settings are saved to `vaporwave-endless-3d_settings.ini` next to the exe (or `%APPDATA%\Vaporwave Endless 3D\` if that folder isn't writable).
 
----
+## How it works
 
-## How it was made
-
-Vaporwave Endless 3D was written in Go with Claude (Anthropic's AI model) in a single conversation. It was built and tested on Linux and cross-compiled for Windows. It is written against the raw Win32 API through Go's `syscall` package, so it has **no dependencies outside the Go standard library** and needs no C compiler for Windows.
+The program is written in Go against the raw Win32 API through Go's `syscall` package, so it has **no dependencies outside the Go standard library** and needs no C compiler for Windows.
 
 ### Architecture
 
@@ -113,16 +237,6 @@ Vaporwave Endless 3D was written in Go with Claude (Anthropic's AI model) in a s
 | `main_other.go` | Non-Windows test harness: renders scenes to PNG and audio to WAV, prints timing and audio statistics, and compares the GPU renderer against the CPU renderer. |
 | `gl_cgo_linux.go`, `gl_stub.go`, `hud_gl_test.go` | Headless OpenGL (Mesa/EGL) backend and tests for the harness. |
 
-### How it was tested
-
-Without a Windows machine, everything except the Win32 layer was tested on Linux:
-
-- **Visuals:** the harness rendered still frames of every scene type, which were inspected for errors. The software renderer runs at about 11–25 ms per 800×600 frame on two cores.
-- **GPU renderer:** run headlessly on Mesa's llvmpipe and compared pixel-by-pixel against the CPU renderer across 28 scenes. The average difference was about 2.5/255, mostly film grain, and at most 0.05% of pixels differed by more than 40/255. A unit test checks that the HUD/menu overlay is drawn the right way up and darkens correctly.
-- **Audio:** each preset was rendered to WAV and measured for peak level, clipping, spectral brightness and stereo width. The synth uses about 2% of one core.
-
----
-
 ## Compiling for Windows
 
 You need **Go 1.24 or newer** (<https://go.dev/dl/>). No C compiler, SDK or extra packages are required.
@@ -154,7 +268,25 @@ Requirements at runtime: Windows 7 or newer, 64-bit. GPU mode needs an OpenGL 3.
 
 Every push to GitHub builds the Windows exe with GitHub Actions (`.github/workflows/build.yml`). To download it, open the repository's **Actions** tab, click the latest run, and get `vaporwave-endless-3d-windows` under **Artifacts**.
 
-### Running the test harness (Linux)
+## How this is tested
+
+The automated checks are in the project folder and run with one command on Linux: `go test .`
+
+| Check | What it is | What it shows | Kept in the project? |
+| :- | :- | :- | :- |
+| Test harness | `main_other.go`, a Linux program that renders scenes to PNG and audio to WAV, and compares the GPU renderer with the CPU renderer pixel by pixel | That the scenes, the music and both renderers produce sensible output. It was run when the first version was written (figures below) and has not been run again for later changes. It does not cover the Windows window, input or sound output. | Yes |
+| `go test .` | Unit tests, including one that checks the menu overlay is drawn the right way up in the GPU renderer | The same limits as the harness: Linux only, and not run again for later changes. | Yes |
+| Automatic build | GitHub Actions runs `go vet` and builds the exe on every push | That the code compiles for Windows. It does not show that the program works. | Yes |
+| `-selftest` | The exe drives itself for a few seconds, and writes a log and screenshots next to itself | Run on my PC on 8 December 2026: the CPU renderer, the GPU renderer, the menu and reopening the sound device were logged without errors, then it crashed at the game step (bug #4). | Yes |
+| By hand | I run the exe on my PC | The build of 29 November 2026 with the latching head-look buttons: I ran it and it looked right. Nothing else was checked by hand on that day. | No |
+
+Figures from when the first version was written, on Linux:
+
+- **Visuals:** the harness rendered still frames of every scene type, which were inspected for errors. The software renderer ran at about 11–25 ms per 800×600 frame on two cores.
+- **GPU renderer:** run headlessly on Mesa's llvmpipe and compared pixel by pixel against the CPU renderer across 28 scenes. The average difference was about 2.5/255, mostly film grain, and at most 0.05% of pixels differed by more than 40/255.
+- **Audio:** each preset was rendered to WAV and measured for peak level, clipping, spectral brightness and stereo width. The synth used about 2% of one core.
+
+The screenshots in the summary were saved by the program itself (the P key) on my PC on 8 December 2026.
 
 ```sh
 go build -o ve3d_test .
@@ -162,13 +294,19 @@ go build -o ve3d_test .
 ./ve3d_test -space -seed 0 -n 20 -out /tmp/space      # all 20 space destinations
 ./ve3d_test -seed 5 -n 1 -audio 30 -preset 2          # 30 s of audio with the Mallsoft preset -> WAV
 ./ve3d_test -gpu -seed 1 -n 8                         # compare GPU vs CPU (needs cgo + Mesa EGL)
-go test .                                              # GPU HUD overlay test
+go test .                                              # unit tests
 ```
 
----
+## How this was made
+
+Vaporwave Endless 3D was made with AI tools. The code and this README were written by Claude (Anthropic's AI model): the first version in a single conversation, in which it was built and tested on Linux and cross-compiled for Windows, and later changes through Claude Code. My part was direction: I asked for each feature, decided what to keep or change, and try the builds on my own PC.
 
 ## Notes
 
 - Scene and planet names are generated or written for this project. The eight non-solar-system worlds are original designs.
 - Screenshots (P) are saved next to the exe as `vaporwave-endless-3d_<seed>_<n>.png`.
 - If the program crashes, it writes `vaporwave-endless-3d_crash.txt` next to the exe.
+
+---
+
+*Detailed logs of this work, called AInotes, are kept and are available on request.*
