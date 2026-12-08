@@ -1,20 +1,166 @@
-# Vaporwave Endless 3D for Meta Quest (WebXR)
+# Vaporwave Endless 3D
 
-> **This is the `quest` branch.** It holds the VR version for Meta Quest headsets. The Windows program is on `main` and the iPhone app on `ios`; they are maintained separately.
+Vaporwave Endless 3D generates endless 3D vaporwave and space-travel scenes, each with its own synthesized soundtrack locked to the visuals, as a Windows program, an iPhone app and a Meta Quest VR web page.
 
-Endless generated vaporwave and space-travel scenes in VR, each with its own procedurally synthesized soundtrack locked to the visuals. Stand in the scene and look around: the world streams past you on the beat.
+## Summary
 
-It runs in the **Meta Quest Browser** using WebXR, so there is nothing to install: open the page on the headset and press **Enter VR**. It also plays in any desktop browser with WebGL 2.
+Every picture and every sound is computed while it runs: there are no textures, models, samples or music files. Ask for a new scene and you get new scenery, new colours and a new track that has never been played before. It is for anyone who wants an endless retro music video that never repeats.
 
-**Play:** <https://johnwalkr.github.io/vaporwave-endless-3d/>
+There are three versions. They share one core, written in Go, and each lives on its own branch of this repository:
+
+| Version | Branch | What it is | How to get it |
+| :- | :- | :- | :- |
+| Windows | [`main`](../../tree/main) | A single exe of about 2.5 MB, with a GPU and a CPU renderer and a game mode | Download it from the latest run under **Actions**, or build it with Go |
+| iPhone and iPad | [`ios`](../../tree/ios) | A native app drawn with Metal, with touch controls | Build and install it from a Mac with `sh scripts/mac-build.sh` |
+| Meta Quest | [`quest`](../../tree/quest) | A WebXR page for the Meta Quest Browser, which also plays in a desktop browser | Build it with `web/build.sh`. The public link, <https://johnwalkr.github.io/vaporwave-endless-3d/>, does not work yet (bug #1) |
+
+**You are reading the README on the `quest` branch.** This top part, down to the block diagram, is the same on all three branches. Below it, each branch's README has that version's controls, how it works and how to build it.
+
+The Windows program, with the head-look test buttons at the bottom right:
+
+![The Windows program showing a neon grid, columns and a triangle gate under a night sky](docs/screenshots/windows.png)
+
+Game mode in the Windows program:
+
+![Game mode in the Windows program: a ship flying towards a hexagonal ring over a cyan grid](docs/screenshots/windows-game.png)
+
+The Quest version in a desktop browser, in its two-eye test view (`?eyetest`). This is not a capture from a headset:
+
+![The Quest web page drawing the same scene once for each eye, side by side](docs/screenshots/quest-eyetest.png)
+
+*Screenshot to come: the iPhone app showing a vaporwave scene in landscape.*
 
 ## Status
 
-Quest version: built on every push to this branch, but its web link returns 404 because GitHub Pages is not enabled (bug #1).
+The Windows program and the iPhone app work; the Quest version builds but has not been tried on a headset, and its web link returns 404 (bug #1).
+
+| Version | Where it stands |
+| :- | :- |
+| Windows | Works. I ran the build of 29 November 2026 on my PC. Its `-selftest` option crashes part-way (bug #4); normal use is not affected. |
+| iPhone and iPad | Works. Built on my Mac and installed on my iPhone on 2 December 2026. Signed with a free Apple ID, so it has to be reinstalled every 7 days. |
+| Meta Quest | Built on every push and checked in a desktop browser only. Not yet tried on a headset. GitHub Pages is not switched on, so the public link returns 404 (bug #1). |
+
+## Requirements
+
+What this project must do. "Shall" means it must be done; "should" means it is preferred and is done where feasible.
+
+How this list works:
+
+- Each requirement is one row: a tick (✓) when I agree it has been checked in the built project, a Δ when I agree it is only partly met, or a D when it is deprecated (no longer wanted); blank while it has not been checked yet; the requirement, with its number and up to two hashtags for sorting; the rationale, which is why the requirement was made; and the rationale for the tick or D, which is how and when it was checked (and, for a Δ, what is still missing), or why and when it was deprecated.
+- The numbers are fixed once given. New requirements are added at the end with the next number. A requirement that is no longer wanted is deprecated: its text is struck through and it is marked D, with the reason and date in its last column, not removed or renumbered.
+- The first table counts the requirements in each state. It is updated whenever a requirement is added or its state changes.
+- The list covers all three versions and is the same on every branch. The hashtags `#windows`, `#ios` and `#quest` mark requirements for one version only.
+- This list was drafted on 8 December 2026 from what the project already does. Nothing is ticked yet, and most rationales are still to be written.
+
+| State | Mark | Requirements |
+| :- | :-: | -: |
+| Checked | ✓ | 0 |
+| Partly met | Δ | 0 |
+| Not checked yet | blank | 15 |
+| Deprecated | D | 0 |
+| **Total** | | **15** |
+
+| Tick | Requirement | Rationale | Rationale for tick or D |
+| :-: | :- | :- | :- |
+|  | **R001** Every version shall generate endless 3D vaporwave scenes and space-travel scenes, and shall give a new scene with a new track when asked. #scenes | *Rationale to come.* |  |
+|  | **R002** Each scene shall have its own generated soundtrack, and the picture shall move in time with the music as it is heard. #music #sync | *Rationale to come.* |  |
+|  | **R003** Every picture and sound shall be generated in code while it runs, with no bundled assets other than an app icon. #size | *Rationale to come.* |  |
+|  | **R004** The music style, drums, tempo, mood and melody shall be selectable in a settings menu, and the settings shall be kept between runs. #music #settings | *Rationale to come.* |  |
+|  | **R005** The Windows version shall be a single exe with no installer, no runtime and no dependencies outside the Go standard library. #windows #size | *Rationale to come.* |  |
+|  | **R006** The Windows version shall draw on the GPU with OpenGL and shall fall back to its CPU renderer when it cannot. #windows | *Rationale to come.* |  |
+|  | **R007** The Windows version shall have a game mode: flying a ship through rings that change the world and the music. #windows #game | *Rationale to come.* |  |
+|  | **R008** The Windows version shall have buttons that turn the view 30 degrees up, down, left and right. #windows #vr | To test the concept of a VR headset. |  |
+|  | **R009** The head-look buttons shall latch: one press turns the view and it stays turned until the button is pressed again. #windows #vr | *Rationale to come.* |  |
+|  | **R010** The iPhone version shall be a native app for iPhone and iPad with touch controls. #ios | *Rationale to come.* |  |
+|  | **R011** One command on the Mac shall build, sign and install the iPhone app, and shall write its logs to my iCloud Drive. #ios #build | The app had stopped opening on my phone, and I wanted one step to put it back, like the script in my jrink-counter project. |  |
+|  | **R012** The iPhone app's icon shall show the game's ship with terrain and the VHS look. #ios #icon | *Rationale to come.* |  |
+|  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | *Rationale to come.* |  |
+|  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | *Rationale to come.* |  |
+|  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | *Rationale to come.* |  |
 
 ## Block diagram
 
-This is the Quest version on this branch. Each box is one program or service, with its major functions inside. The arrows show what passes between them.
+Each app or program in this project is one box, with its major functions inside it. The arrows show which apps talk to each other and what passes between them. The shared Go core is compiled into each of the three apps; it is drawn once.
+
+```mermaid
+flowchart LR
+    subgraph CORE["Shared Go core, compiled into every version"]
+        C1["Song generator"]
+        C2["Synthesizer and audio engine"]
+        C3["Scenes, camera and props"]
+        C4["Display list of geometry and shader parameters"]
+        C1 --> C2
+        C1 --> C3
+        C3 --> C4
+    end
+    subgraph WIN["Windows program (main branch)"]
+        W1["Window, keyboard and mouse, settings menu"]
+        W2["OpenGL renderer"]
+        W3["CPU renderer"]
+        W4["Sound output (waveOut)"]
+        W5["Game mode"]
+    end
+    subgraph IOS["iPhone app (ios branch)"]
+        I1["SwiftUI screens and touch gestures"]
+        I2["Metal renderer"]
+        I3["Sound output (AVAudioEngine)"]
+    end
+    subgraph WEB["Quest web page (quest branch)"]
+        Q1["WebXR session and controllers"]
+        Q2["WebGL 2 renderer"]
+        Q3["Sound output (AudioWorklet)"]
+        Q4["Desktop browser fallback"]
+    end
+    HEAD["Meta Quest headset: displays, speakers, tracking, controllers"]
+    MAC["scripts/mac-build.sh on my Mac: build, sign, install"]
+    subgraph CI["GitHub Actions, on every push"]
+        K1["Build the Windows exe"]
+        K2["Compile the iPhone app for the simulator"]
+        K3["Build the web page"]
+    end
+    PAGES[("GitHub Pages, not switched on yet")]
+
+    CORE -- "geometry, shader parameters, audio samples" --> WIN
+    CORE -- "the same, through a C library" --> IOS
+    CORE -- "the same, as WebAssembly" --> WEB
+    HEAD -- "eye poses and controller input" --> Q1
+    Q2 -- "one picture per eye" --> HEAD
+    Q3 -- "sound" --> HEAD
+    MAC -- "signed app, over USB" --> IOS
+    K1 -- "exe to download" --> WIN
+    K3 -- "built page" --> PAGES
+    PAGES -- "the page, opened in a browser" --> WEB
+```
+
+## VR controls
+
+| Controller | Effect |
+|---|---|
+| Look around | Head tracking (you can look behind you too) |
+| Trigger | New scene + new track |
+| A or X | Switch between vaporwave and space travel |
+| B or Y | Recolour the current vaporwave scene |
+| Grip | Shockwave across the floor + a chime in key |
+| Thumbstick left / right | Slide sideways |
+| Thumbstick up / down | Tape speed: music and travel speed up or slow down together |
+
+Settings (music style, audio mix, render scale, bloom) are on the 2D page: press **Settings** before entering VR or after leaving it (press the Meta button and choose to exit). They are saved in the browser. VHS scanlines and grain are switched off in VR because noise that differs between your eyes is uncomfortable.
+
+If you are prone to motion sickness: the scene moves forward constantly. Pull the thumbstick down to slow the tape to 40%, and take breaks.
+
+Desktop browser controls: drag to look, click for a shockwave, double-click or Tab for a new scene, Space for space travel, C to recolour, W/S tape speed, A/D slide, O for settings.
+
+## How the Quest version works
+
+- `cmd/webxr`: the Go core (scenes, music, camera) compiled to WebAssembly. It exposes a small `ve3d` API to JavaScript; vertices, shader parameters and audio stay in Go memory and JavaScript reads them in place.
+- `render.go` `EyeView`: in VR each eye's tracked orientation, position and (asymmetric) field of view replace the scripted camera, and the geometry is prepared once per eye. A 1.6 m eye height is matched to the scene's normal camera height.
+- `webgl.go`: the OpenGL renderer's shaders converted to WebGL 2 (GLSL ES 3.00), so the headset draws sky, floor, bloom and tone exactly like the desktop GPU renderer.
+- `web/main.js`: WebGL 2 passes, the WebXR session and controllers, an AudioWorklet that plays the Go synth with about 120 ms of buffering (the visuals subtract that latency to stay on the beat), and the desktop fallback.
+- Testing: rendered in headless Chrome, including a fake stereo headset (`?eyetest`, optionally `&yaw=3.1&roll=0.3`) with lopsided fields of view to check that per-pixel shading and geometry line up in each eye.
+
+### Inside the Quest version
+
+A closer view of the Quest box in the block diagram above.
 
 ```mermaid
 flowchart LR
@@ -54,32 +200,6 @@ flowchart LR
     PAGES -- "the page, opened in the Meta Quest Browser" --> JS
 ```
 
-## VR controls
-
-| Controller | Effect |
-|---|---|
-| Look around | Head tracking (you can look behind you too) |
-| Trigger | New scene + new track |
-| A or X | Switch between vaporwave and space travel |
-| B or Y | Recolour the current vaporwave scene |
-| Grip | Shockwave across the floor + a chime in key |
-| Thumbstick left / right | Slide sideways |
-| Thumbstick up / down | Tape speed: music and travel speed up or slow down together |
-
-Settings (music style, audio mix, render scale, bloom) are on the 2D page: press **Settings** before entering VR or after leaving it (press the Meta button and choose to exit). They are saved in the browser. VHS scanlines and grain are switched off in VR because noise that differs between your eyes is uncomfortable.
-
-If you are prone to motion sickness: the scene moves forward constantly. Pull the thumbstick down to slow the tape to 40%, and take breaks.
-
-Desktop browser controls: drag to look, click for a shockwave, double-click or Tab for a new scene, Space for space travel, C to recolour, W/S tape speed, A/D slide, O for settings.
-
-## How the Quest version works
-
-- `cmd/webxr`: the Go core (scenes, music, camera) compiled to WebAssembly. It exposes a small `ve3d` API to JavaScript; vertices, shader parameters and audio stay in Go memory and JavaScript reads them in place.
-- `render.go` `EyeView`: in VR each eye's tracked orientation, position and (asymmetric) field of view replace the scripted camera, and the geometry is prepared once per eye. A 1.6 m eye height is matched to the scene's normal camera height.
-- `webgl.go`: the OpenGL renderer's shaders converted to WebGL 2 (GLSL ES 3.00), so the headset draws sky, floor, bloom and tone exactly like the desktop GPU renderer.
-- `web/main.js`: WebGL 2 passes, the WebXR session and controllers, an AudioWorklet that plays the Go synth with about 120 ms of buffering (the visuals subtract that latency to stay on the beat), and the desktop fallback.
-- Testing: rendered in headless Chrome, including a fake stereo headset (`?eyetest`, optionally `&yaw=3.1&roll=0.3`) with lopsided fields of view to check that per-pixel shading and geometry line up in each eye.
-
 ### Building
 
 ```sh
@@ -89,140 +209,26 @@ cd web/dist && python3 -m http.server 8000   # then open http://localhost:8000
 
 WebXR needs HTTPS (or localhost), so to try a local build on the headset use the published page or forward the port with `adb reverse tcp:8000 tcp:8000`. Every push to the `quest` branch builds the site with GitHub Actions and publishes it to the `gh-pages` branch, which GitHub Pages serves.
 
----
+## How this is tested
 
-# Vaporwave Endless 3D for iPhone and iPad
+The automated checks run with these commands: `go vet ./...`, `GOOS=js GOARCH=wasm go vet ./cmd/webxr` and `go test -run 'TestMobileFacade|TestMetalShaders' .`
 
-> **This is the `ios` branch.** It holds the native iOS app. The Windows program lives on the `main` branch; the two are maintained separately (see "Branches" below).
-
-A native iOS app that generates endless 3D vaporwave and space-travel scenes, each with its own procedurally synthesized soundtrack locked to the visuals. Everything is rendered on the GPU with Metal; every image and every sound is generated in code while it runs, with no assets.
-
----
-
-## Controls
-
-| Touch | Effect |
-|---|---|
-| Drag (one finger) | Look around |
-| Tap | Shockwave across the floor + a chime in key |
-| Double-tap | New scene + new track |
-| Touch and hold | Recolour the current vaporwave scene |
-| Two-finger drag left / right | Slide sideways |
-| Two-finger drag up / down | Tape speed: music and travel speed up or slow down together |
-| Pinch | Altitude |
-| ⤨ button | New scene + new track |
-| ✦ button | Switch between vaporwave and space travel |
-| Sliders button | Settings (music, audio mix, render scale, bloom, VHS effects, FPS counter) |
-
-The app runs in landscape. **Render scale** in settings trades sharpness for battery and frame rate: 67% is the default, 100% renders at the screen's full resolution.
-
-### Music settings
-
-| Setting | Options |
-|---|---|
-| Style | Auto (random per scene), Vaporwave, Smooth jazz, Soft rock, Metal, Pop, Future funk, Lo-fi hip hop, Synthwave |
-| Drums | Off, Chill, Normal, Busy (ghost notes, 16th hats, fills every 4 bars), Intense (double-time kicks, crashes, fills every 2 bars, no breakdowns) |
-| Tempo | Slower (−18%), Normal, Faster (+18%), on top of each style's own tempo range |
-| Mood | Auto, Bright (major), Dark (minor) |
-| Melody | Off, Sparse, Normal, Busy |
-
-Changing any of these remixes the current track immediately; "New track for this scene" rolls a fresh song with the same settings. Every style keeps the vaporwave core: detuned chorus pads, tape wobble, reverb and echo, vinyl crackle and slowed-down tempos. On top of that, each style has its own drum kit and groove, bass instrument, chord instrument and lead sound:
-
-| Style | Groove | Bass | Chords | Lead |
-|---|---|---|---|---|
-| Vaporwave | laid-back, half-time options | sub bass | lush pads + arpeggios | FM bell / soft saw / sine |
-| Smooth jazz | swung ride cymbal, brushes, feathered kick | walking upright bass | Rhodes comping (ii–V–I, 9ths, 13ths) | sax |
-| Soft rock | backbeat, crashes | picked saw bass | distorted double-tracked power chords | overdriven guitar |
-| Metal | gallops and double-kick, tight snare | low saw bass | heavily distorted palm-muted chugs | shred guitar (harmonic minor) |
-| Pop | four-on-the-floor, claps | octave bounce | plucked chord stabs, add9 chords | square pluck |
-| Future funk | four-on-the-floor, open-hat offbeats, light 16th swing | slap bass | chopped filter pads + stabs | bell / pluck |
-| Lo-fi hip hop | swung boom-bap | long sub notes | Rhodes chords | soft sine / bell |
-| Synthwave | gated-reverb snare | driving 8th-note synth bass | 16th arpeggiator + big pads | saw lead |
-
-
-Settings are saved in the app's Documents folder.
-
----
+| Check | What it is | What it shows | Kept in the project? |
+| :- | :- | :- | :- |
+| `TestMobileFacade` | Drives the part of the Go core that the web page calls (`mobile.go`) without a screen | That the frame data, the geometry, the audio level and the on-screen text it produces are sane (right sizes, nothing empty, no clipping). It does not look at the picture or listen to the sound. | Yes |
+| `TestMetalShaders` | A check carried over from the iPhone branch: the Metal shaders still match the OpenGL ones | Nothing about the Quest version itself; it keeps the shared code in step. | Yes |
+| Automatic build | On every push, GitHub Actions runs the commands above and builds the web page with `web/build.sh` | That the code compiles to WebAssembly and the tests pass. The page is not opened. | Yes |
+| In a browser | The built page is loaded in headless Chrome, as the normal page (`?autostart`) and as a fake stereo headset (`?eyetest`, optionally `&yaw=3.1&roll=0.3`) with lopsided fields of view | That the page starts, draws a scene, and that shading and geometry line up in each eye. Last done on 8 December 2026, for the screenshot in the summary. Headless Chrome runs it at about one frame a second, so this says nothing about speed or sound. | The test views are; the pictures are not |
+| On a headset | Opening the page in the Meta Quest Browser and entering VR | Not done yet. WebXR, head tracking, the controllers and comfort are untested, so the VR part is a best guess until it has been tried. | No |
 
 ## How this was made
 
-Vaporwave Endless 3D was written with Claude (Anthropic's AI model). The scene, music and camera code is shared Go (the same code as the Windows version); iOS gets it as a static library, and a small Swift app draws it with Metal and plays the audio.
-
-### Architecture
-
-```
-            ┌──────────── Song (seeded) ────────────┐
-            │ key, tempo, chords, drum/bass/arp/     │
-            │ lead patterns, all queryable by beat   │
-            └───────┬───────────────────────┬────────┘
-                    │                       │
-              Synth / Engine           Scene + Frame
-        (audio thread, AVAudioEngine)   (kick/snare/melody envelopes
-                    │               read at the *heard* beat)
-                    │                       │
-   playback position ──► beat ──► camera Z, pulses, flashes
-                                            │
-                           ┌────────────────┴───────────────┐
-                     Go: geometry +                 Metal (Swift)
-                 shader parameters ───────────► all shading on the GPU
-```
-
-**Audio is the clock.** The engine records which song sample went into each output buffer. Every frame, the app subtracts the audio output latency that iOS reports from the samples rendered so far, smooths that against the frame clock, converts it to a beat position, and places the camera there. That's why grid lines, gates and prop rows pass exactly on the beat, and why the tape-speed control (which resamples the audio) slows the visuals by the same amount.
-
-**One renderer, two GPU APIs.** On Windows the GPU renderer is OpenGL; on iOS it is Metal. The Metal shaders (`ios/App/Shaders.metal`) are *generated* from the OpenGL ones in `gl.go` by `MetalShaders()` in `metalparams.go`, and a test fails if they drift apart, so the iPhone shades sky, floor, bloom and VHS effects exactly like the desktop GPU renderer.
-
-### Source files
-
-| File | What it does |
-|---|---|
-| `song.go`, `synth.go`, `settings.go` | Song generator (eight styles), synthesizer and engine, settings and mix model. Shared with Windows. |
-| `scene.go`, `space.go`, `render.go`, `props.go`, `raster.go` | Vaporwave and space scenes, camera, props and the display list of geometry. Shared with Windows. |
-| `gl.go` | The OpenGL renderer and its shaders: the source the Metal shaders are generated from. Also packs the shader parameters both renderers use. |
-| `mobile.go` | The iOS-facing core: scenes, touch input, the settings menu, audio-synced timing and per-frame render data. |
-| `metalparams.go` | Generates `ios/App/Shaders.metal` from the GLSL shaders. |
-| `capi/main.go` | The C API (`ve3d_*` functions) that Swift calls, built with `-buildmode=c-archive`. |
-| `ios/App/*.swift` | SwiftUI app and HUD, Metal renderer, AVAudioEngine output, touch gestures. |
-| `ios/project.yml`, `ios/setup.sh`, `ios/build-go.sh` | Xcode project spec (XcodeGen) and build scripts. |
-| `game.go`, `game_draw.go` | Game mode from the Windows version. Not used by the iOS app; kept so shared code merges cleanly. |
-| `main_other.go`, `cmd/ve3d-test` | Linux test harness: renders scenes to PNG and audio to WAV, compares the GPU and CPU renderers. |
-
----
-
-## Building the iOS app
-
-You need a Mac with **Xcode 15 or newer**, **Go 1.24 or newer** and **Homebrew**.
-
-```sh
-brew install go xcodegen      # once
-git clone -b ios https://github.com/johnwalkr/vaporwave-endless-3d.git
-cd vaporwave-endless-3d/ios
-./setup.sh                    # builds the Go core, generates and opens the Xcode project
-```
-
-Then in Xcode:
-
-1. Select the **VaporwaveEndless3D** target → **Signing & Capabilities** → choose your **Team** (a free Apple ID works for your own devices). If the bundle identifier is taken, change it to something unique.
-2. Pick your iPhone (or a simulator) as the run destination and press **Run** (⌘R).
-3. The first time on a device, allow it under iPhone **Settings → General → VPN & Device Management**.
-
-Xcode re-runs `build-go.sh` before every build, so edits to the Go code are picked up automatically. If you change `project.yml` or add Swift files, run `xcodegen generate` in `ios/` again. The `Generated/` folder, the `.xcodeproj` and `Info.plist` are build outputs and are not committed.
-
-If you change any shader in `gl.go`, regenerate the Metal shaders with `UPDATE_SHADERS=1 go test -run TestMetalShaders .`
-
-### Automatic builds
-
-Every push builds the Go core for iOS and compiles the app for the simulator on a GitHub macOS runner (`.github/workflows/build.yml`), so compile errors show up in the repository's **Actions** tab.
-
----
-
-## Branches
-
-- `main`: the Windows program (with game mode).
-- `ios`: this app. The shared Go files (`song.go`, `synth.go`, `scene.go`, `space.go`, `render.go`, `props.go`, `raster.go`, `settings.go`, `gl.go`) are the same code with `package vaporwave` instead of `package main`. To bring a music or scene improvement from `main` over, `git merge main` into `ios` (or cherry-pick the commit); conflicts are usually limited to the package line.
+Vaporwave Endless 3D was made with AI tools. The code, shaders, build scripts and this README were written by Claude (Anthropic's AI model) working through Claude Code. My part was direction: I asked for each feature and decided what to keep or change. I have not yet tried this version on a headset.
 
 ## Notes
 
 - Scene and planet names are generated or written for this project. The eight non-solar-system worlds are original designs.
+- This branch was started from the `ios` branch and still carries the `ios/` and `capi/` folders and `metalparams.go`, so that merges stay simple. The iPhone app is built from the `ios` branch, not from here.
 
 ---
 
