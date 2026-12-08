@@ -1,0 +1,112 @@
+---
+name: ainote
+description: Use when the user says "make an AInote", "AInote this", or asks for a note in AInotes. Also use after committing in a project, when the standing rule or the commit hook says to update the note. Creates or appends the current project's note in their AInotes folder, then commits and pushes it.
+---
+
+# AInote
+
+The user keeps one markdown note per project in a folder called AInotes. Each note is a detailed summary of what they asked for, what was done, and what was committed and pushed. When they say "make an AInote" (or "AInote this", "add this to AInotes", "make a note in AInotes"), write the note for the project you are working on in this conversation, then commit and push it. Do not ask for confirmation first; ask only if the project name is unclear.
+
+## Where the notes live
+
+- Folder on the user's Windows PC: `C:\Users\johnwalkr\Desktop\johnificial-intelligence\AInotes`
+- It is a git repository. Remote `origin` is the private repo `https://github.com/johnwalkr/AInotes`, branch `main`.
+- `README.md` in that folder states the rules. Read it first; if it disagrees with this skill, follow the README.
+
+The AInotes folder is usually NOT the folder you are working in. All of the user's projects live side by side in `C:\Users\johnwalkr\Desktop\johnificial-intelligence`, so from a project it is the sibling folder `../AInotes`. Never create an `AInotes` folder inside the project, and don't search Google Drive or other places for it. The project you are working on lives elsewhere; the note about it goes in AInotes.
+
+## Steps
+
+1. **Reach the folder.**
+   - Running on the user's PC (VS Code, a terminal): use the path above directly.
+   - Running in a cloud session linked to their PC: use the device shell, where the folder is mounted at `$HOME/mnt/AInotes`. If it is not connected, request access to the path above.
+   - If you cannot reach it at all, say so and give the note text in the reply so nothing is lost.
+
+2. **Work out the project name.** Use the name of the project in this conversation: the repo or workspace folder name, or the name the user uses for it. Write it in PascalCase with no spaces (`cm5-carrier` becomes `CM5Carrier`, "motor control" becomes `MotorControl`). If you cannot tell which project this is, ask one short question.
+
+3. **Look for an existing note.** List the AInotes folder and look for `*_<ProjectName>.md`. Match loosely: ignore case, hyphens, underscores and spaces, so `cm5-carrier` finds `2026-11-15_CM5Carrier.md`. One project has exactly one file.
+
+4. **No existing file: create it.** Name it `yyyy-mm-dd_<ProjectName>.md` using today's date in the user's timezone. Start it with:
+
+   ```markdown
+   # <ProjectName>
+
+   Project folder: <where the project lives, and its repo if it has one>
+   ```
+
+   then add the first entry (step 6) and the summary (step 7).
+
+5. **Existing file: append to it.** Add the new entry at the end of the file.
+   - Never create a second file for the same project.
+   - Do not rename the file or change the date in its name on your own. Rename it only when the user asks, for example to change the date or the project name: use `git mv` so the history carries over, keep the `yyyy-mm-dd_<ProjectName>.md` form, check nothing else in AInotes refers to the old name, and commit with "Rename <ProjectName> note".
+   - Never rewrite, reorder or delete what is already there. The summary block at the bottom is the exception: the script in step 7 rewrites it.
+   - Append with a real append operation (`>>`, or an edit that adds after the last line). Do not rebuild the file from text you read earlier; it may have been truncated.
+
+6. **Write the entry.** Write a detailed summary, so the user can later remember what they did. It is a summary, not an archive: cover everything of substance since the last entry in the file, but do not reproduce chats or file contents. Use exactly these three sections:
+
+   ```markdown
+   ## yyyy-mm-dd
+
+   Model: <the model you are, by name and ID, for example Claude Fable 5.2 (`claude-fable-5-2`)>
+
+   ### What I asked
+   - ...
+
+   ### What we did
+   - ...
+
+   ### Committed and pushed
+   - <short hash> <yyyy-mm-dd> <commit subject>
+   ```
+
+   - "Model:" line: directly under the date heading, name the model or models that did the work in this entry, with the model ID. If you switched models or used subagents on another model, list each. Do not guess: if you do not know which model earlier work used, name only the ones you know.
+   - "What I asked": the user's requests, in order, one line each, with enough detail that each request makes sense on its own (what they wanted, and why if they said).
+   - "What we did": what was built, changed or decided, and what the user did themselves. Be specific: name the files, parts, tools and settings involved, the approach taken, and anything that was tried and dropped. Several lines per topic is fine.
+   - "Committed and pushed": one line for every commit in the project's repository since the last entry, oldest first. Get them with `git log --reverse --date=short --format="- %h %ad %s"`.
+     - Start after the last hash listed in the note's previous commit list (`git log <last hash>..HEAD`). If the note has no commit list yet, or this is the first entry, list every commit in the history.
+     - Every commit gets its own line, whoever made it. Never skip, merge or summarise commits.
+     - End the section with one line on the state of the repository: `All pushed.`, or `Not pushed yet: <n> commits.`, or `Uncommitted changes: <files or folders>.` Check with `git status -sb` and `git log origin/<branch>..HEAD`.
+     - Commit and push the project's own pending work first only if the user asked for that; otherwise report what is there.
+     - If the project is not a git repository, write `- not a git repository`. If there are no new commits, write `- none`.
+   - Todos and issues: the user's todos are GitHub issues in the project's repository. In "What we did", add one line for every issue that was added, started, closed, reopened or otherwise changed since the last entry, with its number, title and what happened to it, for example `Todo #4 "Add dark mode": closed as done`. Find them with `gh issue list --repo <owner/repo> --state all --search "updated:>=<date of the last entry>" --json number,title,state,stateReason,updatedAt`, together with what happened in this conversation. If nothing changed, or the project has no GitHub repository, leave the lines out.
+   - Where to look, best effort: this conversation, the project's `git log` and `git status`, and Claude Code's saved chats for the project if they are easy to read (`C:\Users\johnwalkr\.claude\projects\<folder>\*.jsonl`, where `<folder>` is the project path with `:` and `\` replaced by `-`). Do not hunt for history that is not there. If earlier chats are missing, for example because the project folder was moved, summarise from the files and commits and carry on.
+   - No other sections. Do not add "other information", open questions or lists of what is still to do unless the user asks. Changes to todos and issues go in "What we did", as above.
+   - If an entry for today already exists, add another `## yyyy-mm-dd` heading with the time, for example `## 2026-11-29 (15:40)`.
+   - Do not put passwords, tokens or keys in a note.
+
+7. **Update the summary at the bottom of the note.** Every note ends with a summary block between the lines `<!-- usage-summary:start ... -->` and `<!-- usage-summary:end -->`. It lists the models used and the totals to date: tokens, what those tokens would cost a company at current API list prices, kWh, GB, what that energy would cost in Luxembourg, and worst-case CO2, with that CO2 compared to km driven in a 2017 Ford Focus RS (the user's car), km by train in Europe and km by short-haul flight in Europe (one person). Never write or edit it by hand. After adding the entry, run from the AInotes folder:
+
+   ```
+   py -3 app/usage.py <the note file>          (Windows)
+   python3 app/usage.py <the note file>        (Mac or Linux)
+   ```
+
+   - The script counts the tokens in the Claude Code sessions saved for the project on this computer, adds them to `usage/<ProjectName>.json`, and rewrites the block so it is the last thing in the file. It finds and moves the block itself, so add your entry at the end of the file as usual, even though that puts it after the old block.
+   - The same run rewrites the table of all projects in the `## Summary` section of the AInotes `README.md`, below the screenshot (every project's tokens, cost and worst-case CO2, and the date of the run). Never edit that table by hand either.
+   - The block is the one part of a note that is rewritten. It has one set of numbers; do not add a second summary or keep old totals.
+   - If the script cannot run (no Python, a cloud session, the sessions folder is not reachable), leave the existing block as it is and say so in your report.
+
+8. **Commit and push, without being asked.** In the AInotes folder:
+
+   ```
+   git pull --ff-only origin main
+   git add <the note file> usage/<ProjectName>.json README.md
+   git commit -m "Add <ProjectName> note"      (or "Update <ProjectName> note")
+   git push origin main
+   ```
+
+   - Commit only the note file you touched, its `usage/<ProjectName>.json` (if the script wrote one) and `README.md` (the script rewrites its table of all projects). If the folder has other uncommitted changes, leave them and mention them.
+   - In a cloud session the device shell has no GitHub credentials and git cannot remove its lock files until the user allows deletion in the folder. Request delete permission for the AInotes folder, commit there, then relay the push through a clone you can push from (bundle the new commits across, push, and set `refs/remotes/origin/main` in the folder to the pushed commit).
+   - If the push cannot be done, leave the commit in place and tell the user the push is pending.
+
+9. **Report in two or three lines:** which file, whether it was created or appended to, and whether the push went through.
+
+## Keep this skill installed in every project
+
+The user wants "make an AInote" to work from Claude Code in VS Code in each project they work on. Every time you make a note for a project, also check that project's folder:
+
+- If `<project>/.claude/skills/ainote/SKILL.md` is missing, copy `skill/ainote/SKILL.md` from the AInotes folder to that path.
+- If it exists but differs from the copy in AInotes, replace it with the AInotes copy. The copy in AInotes is the master; change the skill there, never in a project.
+- Do this without being asked, and mention it in your report. Do not commit it in the project's own repository unless the user asks.
+
+Do the same when the user asks you to add the skill to a project, or when you start work in a project that has an AInotes note but no skill file.
