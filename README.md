@@ -16,6 +16,10 @@ There are three versions. They share one core, written in Go, and each lives on 
 
 **You are reading the README on the `ios` branch.** This top part, down to the block diagram, is the same on all three branches. Below it, each branch's README has that version's controls, how it works and how to build it.
 
+A 12 second loop of the app (four scenes, with the VHS look). It was rendered frame by frame by the app's own renderer, not recorded from a screen, and it has no sound:
+
+![A 12 second loop of four scenes: a neon grid with a triangle gate, a cyan valley with a yellow sun, palm trees and a striped sun over a checkerboard, and a black hole in space](docs/screenshots/clip.webp)
+
 The Windows program, with the head-look test buttons at the bottom right:
 
 ![The Windows program showing a neon grid, columns and a triangle gate under a night sky](docs/screenshots/windows.png)
