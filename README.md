@@ -233,6 +233,7 @@ Vaporwave Endless 3D was made with AI tools. The code, shaders, build scripts an
 
 - Scene and planet names are generated or written for this project. The eight non-solar-system worlds are original designs.
 - The 12 second clip in the summary is made with `cmd/readmeclip` (it renders the frames with the app's own renderer) and `cmd/readmeclip/make-clip.py` (it joins them into `docs/screenshots/clip.webp`; needs Pillow). It is an animated WebP because the app's film grain made a GIF 12 to 24 MB, against 4 MB.
+- `video/` and `cmd/vidclip` make a 107 second showcase video of the project from the app's own renderer and synth (`sh video/make-video.sh`; needs Go, Python with Pillow, ffmpeg, curl and unzip, and the icon from the `ios` branch). The finished video is not in the repository. See `video/README.md`.
 - This branch was started from the `ios` branch and still carries the `ios/` and `capi/` folders and `metalparams.go`, so that merges stay simple. The iPhone app is built from the `ios` branch, not from here.
 
 ---
