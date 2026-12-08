@@ -12,6 +12,48 @@ It runs in the **Meta Quest Browser** using WebXR, so there is nothing to instal
 
 Quest version: built on every push to this branch, but its web link returns 404 because GitHub Pages is not enabled (bug #1).
 
+## Block diagram
+
+This is the Quest version on this branch. Each box is one program or service, with its major functions inside. The arrows show what passes between them.
+
+```mermaid
+flowchart LR
+    subgraph GO["Go core, compiled to WebAssembly (cmd/webxr)"]
+        G1["Song generator"]
+        G2["Synthesizer"]
+        G3["Scenes, camera and props"]
+        G4["EyeView: geometry for each eye"]
+        G5["ve3d API for JavaScript"]
+        G1 --> G2
+        G1 --> G3
+        G3 --> G4
+        G4 --> G5
+        G2 --> G5
+    end
+    subgraph JS["web/main.js, in the browser"]
+        J1["WebGL 2 passes, with the shaders from webgl.go"]
+        J2["WebXR session and controllers"]
+        J3["AudioWorklet that plays the synth"]
+        J4["Desktop fallback, without a headset"]
+    end
+    HEAD["Meta Quest headset: displays, speakers, tracking, controllers"]
+    subgraph CI["GitHub Actions, on every push to this branch"]
+        K1["Build the site with web/build.sh"]
+        K2["Publish it to the gh-pages branch"]
+        K1 --> K2
+    end
+    PAGES[("GitHub Pages")]
+
+    HEAD -- "eye poses, fields of view, controller input" --> J2
+    J2 -- "eye poses and input" --> G5
+    G5 -- "vertices and shader parameters, read in place" --> J1
+    G5 -- "audio samples, read in place" --> J3
+    J1 -- "one picture per eye" --> HEAD
+    J3 -- "sound, about 120 ms buffered" --> HEAD
+    K2 -- "built site" --> PAGES
+    PAGES -- "the page, opened in the Meta Quest Browser" --> JS
+```
+
 ## VR controls
 
 | Controller | Effect |
