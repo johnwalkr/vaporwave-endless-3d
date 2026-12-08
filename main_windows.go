@@ -1274,6 +1274,17 @@ func (a *App) moveSel(d int) {
 	}
 }
 
+// selectItem moves the menu selection to the item with this label.
+func (a *App) selectItem(label string) bool {
+	for i, it := range a.items {
+		if !it.header && it.label == label {
+			a.menuSel = i
+			return true
+		}
+	}
+	return false
+}
+
 func (a *App) adjSel(d int) {
 	if a.menuSel > 0 && a.menuSel < len(a.items) && !a.items[a.menuSel].header {
 		a.items[a.menuSel].adj(d)
@@ -1611,7 +1622,11 @@ func (a *App) selftestStep() {
 		shot(filePrefix + "_selftest2_gpu.png")
 	case 100:
 		a.toggleMenu()
-		a.menuSel = 1
+		// Pick the item by its name: its position has changed before (a Game
+		// section was added above it), and the wrong index started the game here.
+		if !a.selectItem("Preset") {
+			a.logf("selftest: menu has no Preset item")
+		}
 		a.adjSel(1) // preset -> slowed + reverb
 		a.st.ShowFPS = true
 		a.st.Latency = 2
@@ -1630,6 +1645,11 @@ func (a *App) selftestStep() {
 		shot(filePrefix + "_selftest4_cpu.png")
 	case 180:
 		a.toggleGame()
+		if a.game == nil {
+			a.logf("selftest: game did not start")
+			pDestroyWindow.Call(a.hwnd)
+			return
+		}
 		a.logf("game started: %s, %.0f BPM", a.game.Sc.Name, a.eng.Tempo())
 	case 185, 190, 195, 200:
 		a.gameIn.Pressed = append(a.gameIn.Pressed, DirUp)
