@@ -40,7 +40,7 @@ The Windows program and the iPhone app work; the Quest version builds but has no
 
 | Version | Where it stands |
 | :- | :- |
-| Windows | Works. I ran the build of 29 November 2026 on my PC. Its `-selftest` option crashes part-way (bug #4); normal use is not affected. |
+| Windows | Works. I ran the build of 29 November 2026 on my PC. Its `-selftest` option used to crash part-way (bug #4); that is fixed, and the exe built by CI runs it to the end (8 December 2026). |
 | iPhone and iPad | Works. Built on my Mac and installed on my iPhone on 2 December 2026. Signed with a free Apple ID, so it has to be reinstalled every 7 days. |
 | Meta Quest | Built on every push and checked in a desktop browser only. Not yet tried on a headset. GitHub Pages is not switched on, so the public link returns 404 (bug #1). |
 
@@ -281,7 +281,7 @@ The automated checks are in the project folder and run with one command on Linux
 | Test harness | `main_other.go`, a Linux program that renders scenes to PNG and audio to WAV, and compares the GPU renderer with the CPU renderer pixel by pixel | That the scenes, the music and both renderers produce sensible output. It was run when the first version was written (figures below) and has not been run again for later changes. It does not cover the Windows window, input or sound output. | Yes |
 | `go test .` | Unit tests, including one that checks the menu overlay is drawn the right way up in the GPU renderer | The same limits as the harness: Linux only, and not run again for later changes. | Yes |
 | Automatic build | GitHub Actions runs `go vet` and builds the exe on every push | That the code compiles for Windows. It does not show that the program works. | Yes |
-| `-selftest` | The exe drives itself for a few seconds, and writes a log and screenshots next to itself | Run on my PC on 8 December 2026: the CPU renderer, the GPU renderer, the menu and reopening the sound device were logged without errors, then it crashed at the game step (bug #4). | Yes |
+| `-selftest` | The exe drives itself for a few seconds, and writes a log and screenshots next to itself | Claude ran it on my PC on 8 December 2026, with the exe built by CI after the fix (91de012): it ran to the end and wrote the log and five screenshots, which show the CPU renderer, the GPU renderer, the menu, the CPU renderer again and game mode. Before the fix it crashed at the game step, because it picked the wrong menu item (bug #4). It shows the program starts, switches renderers, opens the menu and starts the game without crashing. It does not check that the pictures are right (someone has to look at the screenshots) or the sound. | Yes |
 | By hand | I run the exe on my PC | The build of 29 November 2026 with the latching head-look buttons: I ran it and it looked right. Nothing else was checked by hand on that day. | No |
 
 Figures from when the first version was written, on Linux:
