@@ -1,10 +1,136 @@
-# Vaporwave Endless 3D for iPhone and iPad
+# Vaporwave Endless 3D
 
-> **This is the `ios` branch.** It holds the native iOS app. The Windows program lives on the `main` branch; the two are maintained separately (see "Branches" below).
+Vaporwave Endless 3D generates endless 3D vaporwave and space-travel scenes, each with its own synthesized soundtrack locked to the visuals, as a Windows program, an iPhone app and a Meta Quest VR web page.
 
-A native iOS app that generates endless 3D vaporwave and space-travel scenes, each with its own procedurally synthesized soundtrack locked to the visuals. Everything is rendered on the GPU with Metal; every image and every sound is generated in code while it runs, with no assets.
+## Summary
 
----
+Every picture and every sound is computed while it runs: there are no textures, models, samples or music files. Ask for a new scene and you get new scenery, new colours and a new track that has never been played before. It is for anyone who wants an endless retro music video that never repeats.
+
+There are three versions. They share one core, written in Go, and each lives on its own branch of this repository:
+
+| Version | Branch | What it is | How to get it |
+| :- | :- | :- | :- |
+| Windows | [`main`](../../tree/main) | A single exe of about 2.5 MB, with a GPU and a CPU renderer and a game mode | Download it from the latest run under **Actions**, or build it with Go |
+| iPhone and iPad | [`ios`](../../tree/ios) | A native app drawn with Metal, with touch controls | Build and install it from a Mac with `sh scripts/mac-build.sh` |
+| Meta Quest | [`quest`](../../tree/quest) | A WebXR page for the Meta Quest Browser, which also plays in a desktop browser | Build it with `web/build.sh`. The public link, <https://johnwalkr.github.io/vaporwave-endless-3d/>, does not work yet (bug #1) |
+
+**You are reading the README on the `ios` branch.** This top part, down to the block diagram, is the same on all three branches. Below it, each branch's README has that version's controls, how it works and how to build it.
+
+The Windows program, with the head-look test buttons at the bottom right:
+
+![The Windows program showing a neon grid, columns and a triangle gate under a night sky](docs/screenshots/windows.png)
+
+Game mode in the Windows program:
+
+![Game mode in the Windows program: a ship flying towards a hexagonal ring over a cyan grid](docs/screenshots/windows-game.png)
+
+The Quest version in a desktop browser, in its two-eye test view (`?eyetest`). This is not a capture from a headset:
+
+![The Quest web page drawing the same scene once for each eye, side by side](docs/screenshots/quest-eyetest.png)
+
+*Screenshot to come: the iPhone app showing a vaporwave scene in landscape.*
+
+## Status
+
+The Windows program and the iPhone app work; the Quest version builds but has not been tried on a headset, and its web link returns 404 (bug #1).
+
+| Version | Where it stands |
+| :- | :- |
+| Windows | Works. I ran the build of 29 November 2026 on my PC. Its `-selftest` option crashes part-way (bug #4); normal use is not affected. |
+| iPhone and iPad | Works. Built on my Mac and installed on my iPhone on 2 December 2026. Signed with a free Apple ID, so it has to be reinstalled every 7 days. |
+| Meta Quest | Built on every push and checked in a desktop browser only. Not yet tried on a headset. GitHub Pages is not switched on, so the public link returns 404 (bug #1). |
+
+## Requirements
+
+What this project must do. "Shall" means it must be done; "should" means it is preferred and is done where feasible.
+
+How this list works:
+
+- Each requirement is one row: a tick (✓) when I agree it has been checked in the built project, a Δ when I agree it is only partly met, or a D when it is deprecated (no longer wanted); blank while it has not been checked yet; the requirement, with its number and up to two hashtags for sorting; the rationale, which is why the requirement was made; and the rationale for the tick or D, which is how and when it was checked (and, for a Δ, what is still missing), or why and when it was deprecated.
+- The numbers are fixed once given. New requirements are added at the end with the next number. A requirement that is no longer wanted is deprecated: its text is struck through and it is marked D, with the reason and date in its last column, not removed or renumbered.
+- The first table counts the requirements in each state. It is updated whenever a requirement is added or its state changes.
+- The list covers all three versions and is the same on every branch. The hashtags `#windows`, `#ios` and `#quest` mark requirements for one version only.
+- This list was drafted on 8 December 2026 from what the project already does. Nothing is ticked yet, and most rationales are still to be written.
+
+| State | Mark | Requirements |
+| :- | :-: | -: |
+| Checked | ✓ | 0 |
+| Partly met | Δ | 0 |
+| Not checked yet | blank | 15 |
+| Deprecated | D | 0 |
+| **Total** | | **15** |
+
+| Tick | Requirement | Rationale | Rationale for tick or D |
+| :-: | :- | :- | :- |
+|  | **R001** Every version shall generate endless 3D vaporwave scenes and space-travel scenes, and shall give a new scene with a new track when asked. #scenes | *Rationale to come.* |  |
+|  | **R002** Each scene shall have its own generated soundtrack, and the picture shall move in time with the music as it is heard. #music #sync | *Rationale to come.* |  |
+|  | **R003** Every picture and sound shall be generated in code while it runs, with no bundled assets other than an app icon. #size | *Rationale to come.* |  |
+|  | **R004** The music style, drums, tempo, mood and melody shall be selectable in a settings menu, and the settings shall be kept between runs. #music #settings | *Rationale to come.* |  |
+|  | **R005** The Windows version shall be a single exe with no installer, no runtime and no dependencies outside the Go standard library. #windows #size | *Rationale to come.* |  |
+|  | **R006** The Windows version shall draw on the GPU with OpenGL and shall fall back to its CPU renderer when it cannot. #windows | *Rationale to come.* |  |
+|  | **R007** The Windows version shall have a game mode: flying a ship through rings that change the world and the music. #windows #game | *Rationale to come.* |  |
+|  | **R008** The Windows version shall have buttons that turn the view 30 degrees up, down, left and right. #windows #vr | To test the concept of a VR headset. |  |
+|  | **R009** The head-look buttons shall latch: one press turns the view and it stays turned until the button is pressed again. #windows #vr | *Rationale to come.* |  |
+|  | **R010** The iPhone version shall be a native app for iPhone and iPad with touch controls. #ios | *Rationale to come.* |  |
+|  | **R011** One command on the Mac shall build, sign and install the iPhone app, and shall write its logs to my iCloud Drive. #ios #build | The app had stopped opening on my phone, and I wanted one step to put it back, like the script in my jrink-counter project. |  |
+|  | **R012** The iPhone app's icon shall show the game's ship with terrain and the VHS look. #ios #icon | *Rationale to come.* |  |
+|  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | *Rationale to come.* |  |
+|  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | *Rationale to come.* |  |
+|  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | *Rationale to come.* |  |
+
+## Block diagram
+
+Each app or program in this project is one box, with its major functions inside it. The arrows show which apps talk to each other and what passes between them. The shared Go core is compiled into each of the three apps; it is drawn once.
+
+```mermaid
+flowchart LR
+    subgraph CORE["Shared Go core, compiled into every version"]
+        C1["Song generator"]
+        C2["Synthesizer and audio engine"]
+        C3["Scenes, camera and props"]
+        C4["Display list of geometry and shader parameters"]
+        C1 --> C2
+        C1 --> C3
+        C3 --> C4
+    end
+    subgraph WIN["Windows program (main branch)"]
+        W1["Window, keyboard and mouse, settings menu"]
+        W2["OpenGL renderer"]
+        W3["CPU renderer"]
+        W4["Sound output (waveOut)"]
+        W5["Game mode"]
+    end
+    subgraph IOS["iPhone app (ios branch)"]
+        I1["SwiftUI screens and touch gestures"]
+        I2["Metal renderer"]
+        I3["Sound output (AVAudioEngine)"]
+    end
+    subgraph WEB["Quest web page (quest branch)"]
+        Q1["WebXR session and controllers"]
+        Q2["WebGL 2 renderer"]
+        Q3["Sound output (AudioWorklet)"]
+        Q4["Desktop browser fallback"]
+    end
+    HEAD["Meta Quest headset: displays, speakers, tracking, controllers"]
+    MAC["scripts/mac-build.sh on my Mac: build, sign, install"]
+    subgraph CI["GitHub Actions, on every push"]
+        K1["Build the Windows exe"]
+        K2["Compile the iPhone app for the simulator"]
+        K3["Build the web page"]
+    end
+    PAGES[("GitHub Pages, not switched on yet")]
+
+    CORE -- "geometry, shader parameters, audio samples" --> WIN
+    CORE -- "the same, through a C library" --> IOS
+    CORE -- "the same, as WebAssembly" --> WEB
+    HEAD -- "eye poses and controller input" --> Q1
+    Q2 -- "one picture per eye" --> HEAD
+    Q3 -- "sound" --> HEAD
+    MAC -- "signed app, over USB" --> IOS
+    K1 -- "exe to download" --> WIN
+    K3 -- "built page" --> PAGES
+    PAGES -- "the page, opened in a browser" --> WEB
+```
 
 ## Controls
 
@@ -49,11 +175,7 @@ Changing any of these remixes the current track immediately; "New track for this
 
 Settings are saved in the app's Documents folder.
 
----
-
-## How this was made
-
-Vaporwave Endless 3D was made with AI tools. The code, shaders, build scripts and this README were written by Claude (Anthropic's AI model) working through Claude Code. John Walker's part was direction: he asked for each feature, decided what to keep or change, and tries the builds on his own devices.
+## How it works
 
 The scene, music and camera code is shared Go (the same code as the Windows version); iOS gets it as a static library, and a small Swift app draws it with Metal and plays the audio.
 
@@ -96,8 +218,6 @@ The scene, music and camera code is shared Go (the same code as the Windows vers
 | `main_other.go`, `cmd/ve3d-test` | Linux test harness: renders scenes to PNG and audio to WAV, compares the GPU and CPU renderers. |
 | `icon.go`, `cmd/icon` | Draws the app icon with the app's own renderer (see below). |
 
----
-
 ## 1.1 MB of app, 4.4 MB of icon
 
 Before it had an icon, the whole iPhone app, as an installable IPA, was **1.1 MB** (1,146,734 bytes, built 2 December 2026 with `scripts/mac-build.sh`). That is smaller than a single photo, for endless 3D scenes with a soundtrack that never repeats. The icon, added afterwards, is a picture, and with it the IPA is **5.6 MB** (5,557,958 bytes, built the same day). So about four fifths of the download is now the icon, and everything that draws the scenes and plays the music is the remaining fifth.
@@ -125,8 +245,6 @@ go run ./cmd/icon -out ios/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png
 3. John asked for 12 more in those colours, each with scenery from a different random scene (palm trees or columns, gates of different shapes, plain or striped suns, a city). He chose the one with palm trees, a striped sun and a city on the horizon.
 
 So the icon is the scenery of scene 46 drawn in the colours of scene 11, which are the defaults of `cmd/icon`.
-
----
 
 ## Building the iOS app
 
@@ -168,12 +286,28 @@ The script gets the latest code, builds the Go core, generates the Xcode project
 
 Every push builds the Go core for iOS and compiles the app for the simulator on a GitHub macOS runner (`.github/workflows/build.yml`), so compile errors show up in the repository's **Actions** tab.
 
----
-
 ## Branches
 
 - `main`: the Windows program (with game mode).
 - `ios`: this app. The shared Go files (`song.go`, `synth.go`, `scene.go`, `space.go`, `render.go`, `props.go`, `raster.go`, `settings.go`, `gl.go`) are the same code with `package vaporwave` instead of `package main`. To bring a music or scene improvement from `main` over, `git merge main` into `ios` (or cherry-pick the commit); conflicts are usually limited to the package line.
+- `quest`: the Meta Quest version. It was started from this branch and still carries the `ios/` folder so that merges stay simple.
+
+## How this is tested
+
+The automated checks run with one command: `go test -run 'TestMetalShaders|TestMobileFacade' .`
+
+| Check | What it is | What it shows | Kept in the project? |
+| :- | :- | :- | :- |
+| `TestMetalShaders` | Generates the Metal shaders from the OpenGL ones again and compares them with `ios/App/Shaders.metal` | That the committed Metal shaders match the OpenGL ones they come from. It does not show that they compile or look right on a phone. | Yes |
+| `TestMobileFacade` | Drives the part of the Go core that the app calls (`mobile.go`) without a screen | That the frame data, the geometry, the audio level and the on-screen text it produces are sane (right sizes, nothing empty, no clipping). It does not look at the picture or listen to the sound. | Yes |
+| Automatic build | On every push, GitHub Actions runs `go vet` and the two tests above, builds the Go core for iOS and compiles the app for the simulator on a macOS runner | That the Go and Swift code compiles and the two tests pass. The app is not started, so it does not show that it works. | Yes |
+| By hand | I build with `scripts/mac-build.sh` on my Mac and use the app on my iPhone | On 2 December 2026 the app, with its new icon, was installed and ran on my iPhone. That was a look at the running app, not a check of each control. | No |
+
+The Swift code and the build script were written by the AI on machines that cannot compile or run them. They count as working only because of the simulator build and my run on the phone above.
+
+## How this was made
+
+Vaporwave Endless 3D was made with AI tools. The code, shaders, build scripts and this README were written by Claude (Anthropic's AI model) working through Claude Code. My part was direction: I asked for each feature, decided what to keep or change, and try the builds on my own devices. I picked the app icon myself from pictures the app drew (see "The icon" above).
 
 ## Notes
 
