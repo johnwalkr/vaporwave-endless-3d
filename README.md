@@ -316,6 +316,7 @@ Vaporwave Endless 3D was made with AI tools. The code, shaders, build scripts an
 ## Notes
 
 - Scene and planet names are generated or written for this project. The eight non-solar-system worlds are original designs.
+- `video/` and `cmd/vidclip` make a 107 second showcase video of the project from the app's own renderer and synth (`sh video/make-video.sh`; needs Go, Python with Pillow, ffmpeg, curl and unzip). The finished video is not in the repository. See `video/README.md`.
 
 ---
 
