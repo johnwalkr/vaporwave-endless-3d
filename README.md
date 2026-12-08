@@ -40,7 +40,7 @@ The Windows program and the iPhone app work; the Quest version builds but has no
 
 | Version | Where it stands |
 | :- | :- |
-| Windows | Works. I ran the build of 29 November 2026 on my PC. Its `-selftest` option crashes part-way (bug #4); normal use is not affected. |
+| Windows | Works. I ran the build of 29 November 2026 on my PC. Its `-selftest` option used to crash part-way (bug #4); that is fixed, and the exe built by CI runs it to the end (8 December 2026). |
 | iPhone and iPad | Works. Built on my Mac and installed on my iPhone on 2 December 2026. Signed with a free Apple ID, so it has to be reinstalled every 7 days. |
 | Meta Quest | Built on every push and checked in a desktop browser only. Not yet tried on a headset. GitHub Pages is not switched on, so the public link returns 404 (bug #1). |
 
