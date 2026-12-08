@@ -16,6 +16,10 @@ There are three versions. They share one core, written in Go, and each lives on 
 
 **You are reading the README on the `quest` branch.** This top part, down to the block diagram, is the same on all three branches. Below it, each branch's README has that version's controls, how it works and how to build it.
 
+A 12 second loop of the app (four scenes, with the VHS look). It was rendered frame by frame by the app's own renderer, not recorded from a screen, and it has no sound:
+
+![A 12 second loop of four scenes: a neon grid with a triangle gate, a cyan valley with a yellow sun, palm trees and a striped sun over a checkerboard, and a black hole in space](docs/screenshots/clip.webp)
+
 The Windows program, with the head-look test buttons at the bottom right:
 
 ![The Windows program showing a neon grid, columns and a triangle gate under a night sky](docs/screenshots/windows.png)
@@ -228,6 +232,7 @@ Vaporwave Endless 3D was made with AI tools. The code, shaders, build scripts an
 ## Notes
 
 - Scene and planet names are generated or written for this project. The eight non-solar-system worlds are original designs.
+- The 12 second clip in the summary is made with `cmd/readmeclip` (it renders the frames with the app's own renderer) and `cmd/readmeclip/make-clip.py` (it joins them into `docs/screenshots/clip.webp`; needs Pillow). It is an animated WebP because the app's film grain made a GIF 12 to 24 MB, against 4 MB.
 - This branch was started from the `ios` branch and still carries the `ios/` and `capi/` folders and `metalparams.go`, so that merges stay simple. The iPhone app is built from the `ios` branch, not from here.
 
 ---
