@@ -50,7 +50,7 @@ How this list works:
 - The numbers are fixed once given. New requirements are added at the end with the next number. A requirement that is no longer wanted is deprecated: its text is struck through and it is marked D, with the reason and date in its last column, not removed or renumbered.
 - The first table counts the requirements in each state. It is updated whenever a requirement is added or its state changes.
 - The list covers all three versions and is the same on every branch. The hashtags `#windows`, `#ios` and `#quest` mark requirements for one version only.
-- This list was drafted on 8 December 2026 from what the project already does. Nothing is ticked yet, and most rationales are still to be written.
+- This list was drafted on 8 December 2026 from what the project already does. I gave the rationales the same day. Nothing is ticked yet.
 
 | State | Mark | Requirements |
 | :- | :-: | -: |
@@ -62,21 +62,21 @@ How this list works:
 
 | Tick | Requirement | Rationale | Rationale for tick or D |
 | :-: | :- | :- | :- |
-|  | **R001** Every version shall generate endless 3D vaporwave scenes and space-travel scenes, and shall give a new scene with a new track when asked. #scenes | *Rationale to come.* |  |
-|  | **R002** Each scene shall have its own generated soundtrack, and the picture shall move in time with the music as it is heard. #music #sync | *Rationale to come.* |  |
-|  | **R003** Every picture and sound shall be generated in code while it runs, with no bundled assets other than an app icon. #size | *Rationale to come.* |  |
-|  | **R004** The music style, drums, tempo, mood and melody shall be selectable in a settings menu, and the settings shall be kept between runs. #music #settings | *Rationale to come.* |  |
-|  | **R005** The Windows version shall be a single exe with no installer, no runtime and no dependencies outside the Go standard library. #windows #size | *Rationale to come.* |  |
-|  | **R006** The Windows version shall draw on the GPU with OpenGL and shall fall back to its CPU renderer when it cannot. #windows | *Rationale to come.* |  |
-|  | **R007** The Windows version shall have a game mode: flying a ship through rings that change the world and the music. #windows #game | *Rationale to come.* |  |
+|  | **R001** Every version shall generate endless 3D vaporwave scenes and space-travel scenes, and shall give a new scene with a new track when asked. #scenes | I like the vaporwave look and sound and wanted my own endless version of it. |  |
+|  | **R002** Each scene shall have its own generated soundtrack, and the picture shall move in time with the music as it is heard. #music #sync | Picture and music that move together feel like one thing: a music video, not a screensaver with a radio on. |  |
+|  | **R003** Every picture and sound shall be generated in code while it runs, with no bundled assets other than an app icon. #size | I wanted the whole thing to be a very small download. |  |
+|  | **R004** The music style, drums, tempo, mood and melody shall be selectable in a settings menu, and the settings shall be kept between runs. #music #settings | I want to pick the kind of music to suit my mood, and not set it again every time. |  |
+|  | **R005** The Windows version shall be a single exe with no installer, no runtime and no dependencies outside the Go standard library. #windows #size | I want to download one file and run it, with nothing to install. It is also a demo, and I do not expect anyone trying it to want to install it. |  |
+|  | **R006** The Windows version shall draw on the GPU with OpenGL and shall fall back to its CPU renderer when it cannot. #windows | To have both renderers, so that they can be compared. |  |
+|  | **R007** The Windows version shall have a game mode: flying a ship through rings that change the world and the music. #windows #game | It is a precursor to developing a game. |  |
 |  | **R008** The Windows version shall have buttons that turn the view 30 degrees up, down, left and right. #windows #vr | To test the concept of a VR headset. |  |
-|  | **R009** The head-look buttons shall latch: one press turns the view and it stays turned until the button is pressed again. #windows #vr | *Rationale to come.* |  |
-|  | **R010** The iPhone version shall be a native app for iPhone and iPad with touch controls. #ios | *Rationale to come.* |  |
+|  | **R009** The head-look buttons shall latch: one press turns the view and it stays turned until the button is pressed again. #windows #vr | A head stays turned, so a view that stays turned is more like a headset. |  |
+|  | **R010** The iPhone version shall be a native app for iPhone and iPad with touch controls. #ios | To show people: it is easier to show on a phone than on a PC. |  |
 |  | **R011** One command on the Mac shall build, sign and install the iPhone app, and shall write its logs to my iCloud Drive. #ios #build | The app had stopped opening on my phone, and I wanted one step to put it back, like the script in my jrink-counter project. |  |
-|  | **R012** The iPhone app's icon shall show the game's ship with terrain and the VHS look. #ios #icon | *Rationale to come.* |  |
-|  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | *Rationale to come.* |  |
-|  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | *Rationale to come.* |  |
-|  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | *Rationale to come.* |  |
+|  | **R012** The iPhone app's icon shall show the game's ship with terrain and the VHS look. #ios #icon | The icon should look like the app, so the app drew it itself. |  |
+|  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | I wanted to be inside the scenes and look around, not watch them on a flat screen. |  |
+|  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | It is a demo. It will become a sideloaded app later. |  |
+|  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | To catch mistakes early: the AI writes code it cannot always compile, and an automatic build shows at once if something broke. |  |
 
 ## Block diagram
 
