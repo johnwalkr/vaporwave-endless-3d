@@ -32,7 +32,9 @@ The Quest version in a desktop browser, in its two-eye test view (`?eyetest`). T
 
 ![The Quest web page drawing the same scene once for each eye, side by side](docs/screenshots/quest-eyetest.png)
 
-*Screenshot to come: the iPhone app showing a vaporwave scene in landscape.*
+The iPhone app, running:
+
+![The iPhone app showing a lavender neon valley with palm trees, a pale sun and the three round buttons](docs/screenshots/iphone.png)
 
 ## Status
 
