@@ -32,7 +32,9 @@ The Quest version in a desktop browser, in its two-eye test view (`?eyetest`). T
 
 ![The Quest web page drawing the same scene once for each eye, side by side](docs/screenshots/quest-eyetest.png)
 
-*Screenshot to come: the iPhone app showing a vaporwave scene in landscape.*
+The iPhone app, running:
+
+![The iPhone app showing a lavender neon valley with palm trees, a pale sun and the three round buttons](docs/screenshots/iphone.png)
 
 ## Status
 
@@ -292,7 +294,7 @@ Figures from when the first version was written, on Linux:
 - **GPU renderer:** run headlessly on Mesa's llvmpipe and compared pixel by pixel against the CPU renderer across 28 scenes. The average difference was about 2.5/255, mostly film grain, and at most 0.05% of pixels differed by more than 40/255.
 - **Audio:** each preset was rendered to WAV and measured for peak level, clipping, spectral brightness and stereo width. The synth used about 2% of one core.
 
-The screenshots in the summary were saved by the program itself (the P key) on my PC on 8 December 2026.
+The Windows screenshots in the summary were saved by the program itself (the P key) on my PC on 8 December 2026.
 
 ```sh
 go build -o ve3d_test .
