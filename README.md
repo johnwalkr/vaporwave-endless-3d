@@ -60,9 +60,9 @@ How this list works:
 | :- | :-: | -: |
 | Checked | ✓ | 0 |
 | Partly met | Δ | 0 |
-| Not checked yet | blank | 15 |
+| Not checked yet | blank | 17 |
 | Deprecated | D | 0 |
-| **Total** | | **15** |
+| **Total** | | **17** |
 
 | Tick | Requirement | Rationale | Rationale for tick or D |
 | :-: | :- | :- | :- |
@@ -81,6 +81,8 @@ How this list works:
 |  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | I wanted to be inside the scenes and look around, not watch them on a flat screen. |  |
 |  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | It is a demo. It will become a sideloaded app later. |  |
 |  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | To catch mistakes early: the AI writes code it cannot always compile, and an automatic build shows at once if something broke. |  |
+|  | **R016** The Mac build script shall ask for the iPhone to be unlocked at the point where it installs the app. #ios #build | *Rationale to come.* |  |
+|  | **R017** The Mac build script shall skip the build when the app is already built from the same source. #ios #build | *Rationale to come.* |  |
 
 ## Block diagram
 
