@@ -54,13 +54,13 @@ How this list works:
 - The numbers are fixed once given. New requirements are added at the end with the next number. A requirement that is no longer wanted is deprecated: its text is struck through and it is marked D, with the reason and date in its last column, not removed or renumbered.
 - The first table counts the requirements in each state. It is updated whenever a requirement is added or its state changes.
 - The list covers all three versions and is the same on every branch. The hashtags `#windows`, `#ios` and `#quest` mark requirements for one version only.
-- This list was drafted on 8 December 2026 from what the project already does. I gave the rationales the same day. Nothing is ticked yet.
+- This list was drafted on 8 December 2026 from what the project already does. I gave the rationales the same day. R016 and R017 were ticked on 10 December 2026.
 
 | State | Mark | Requirements |
 | :- | :-: | -: |
-| Checked | ✓ | 0 |
+| Checked | ✓ | 2 |
 | Partly met | Δ | 0 |
-| Not checked yet | blank | 17 |
+| Not checked yet | blank | 15 |
 | Deprecated | D | 0 |
 | **Total** | | **17** |
 
@@ -81,8 +81,8 @@ How this list works:
 |  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | I wanted to be inside the scenes and look around, not watch them on a flat screen. |  |
 |  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | It is a demo. It will become a sideloaded app later. |  |
 |  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | To catch mistakes early: the AI writes code it cannot always compile, and an automatic build shows at once if something broke. |  |
-|  | **R016** The Mac build script shall ask for the iPhone to be unlocked at the point where it installs the app. #ios #build | The build takes minutes and the phone locks in the meantime, so I can walk away and be told when to unlock it. |  |
-|  | **R017** The Mac build script shall skip the build when the app is already built from the same source. #ios #build | When only the install failed, I want to try it again without building again. |  |
+| ✓ | **R016** The Mac build script shall ask for the iPhone to be unlocked at the point where it installs the app. #ios #build | The build takes minutes and the phone locks in the meantime, so I can walk away and be told when to unlock it. || 10 December 2026: I ran the script on my Mac; it asked me to unlock the phone, and the app installed. |
+| ✓ | **R017** The Mac build script shall skip the build when the app is already built from the same source. #ios #build | When only the install failed, I want to try it again without building again. || 10 December 2026: I ran it again on my Mac without changing anything, and it skipped the build. |
 
 ## Block diagram
 
@@ -311,7 +311,7 @@ The automated checks run with two commands: `go test -run 'TestMetalShaders|Test
 | `tests/mac-build-test.sh` | Runs the build script in a throwaway folder with stand-ins for Xcode, Go and the phone | When the script builds, when it skips the build, and that it asks for the phone to be unlocked and tries again. It does not build or install anything, so it does not show that the real Mac tools behave as the stand-ins do. It is run by hand, not by the automatic build. Last run by Claude on Windows on 10 December 2026. | Yes |
 | By hand | I build with `scripts/mac-build.sh` on my Mac and use the app on my iPhone | On 2 December 2026 the app, with its new icon, was installed and ran on my iPhone. That was a look at the running app, not a check of each control. | No |
 
-The Swift code and the build script were written by the AI on machines that cannot compile or run them. They count as working only because of the simulator build and my run on the phone above. The unlock prompt and the build skipping were added on 10 December 2026. The unlock prompt has appeared on my Mac; the build skipping has not been seen working there yet, so it is a best guess until then.
+The Swift code and the build script were written by the AI on machines that cannot compile or run them. They count as working only because of the simulator build and my run on the phone above. The unlock prompt and the build skipping were added on 10 December 2026. I have since run both on my Mac and they worked (10 December 2026).
 
 ## How this was made
 
