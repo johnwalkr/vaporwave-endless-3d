@@ -60,9 +60,9 @@ How this list works:
 | :- | :-: | -: |
 | Checked | ✓ | 0 |
 | Partly met | Δ | 0 |
-| Not checked yet | blank | 15 |
+| Not checked yet | blank | 17 |
 | Deprecated | D | 0 |
-| **Total** | | **15** |
+| **Total** | | **17** |
 
 | Tick | Requirement | Rationale | Rationale for tick or D |
 | :-: | :- | :- | :- |
@@ -81,6 +81,8 @@ How this list works:
 |  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | I wanted to be inside the scenes and look around, not watch them on a flat screen. |  |
 |  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | It is a demo. It will become a sideloaded app later. |  |
 |  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | To catch mistakes early: the AI writes code it cannot always compile, and an automatic build shows at once if something broke. |  |
+|  | **R016** The Mac build script shall ask for the iPhone to be unlocked at the point where it installs the app. #ios #build | *Rationale to come.* |  |
+|  | **R017** The Mac build script shall skip the build when the app is already built from the same source. #ios #build | *Rationale to come.* |  |
 
 ## Block diagram
 
@@ -280,8 +282,9 @@ cd vaporwave-endless-3d
 sh scripts/mac-build.sh
 ```
 
-The script gets the latest code, builds the Go core, generates the Xcode project, builds and signs the app, packs it as `ios/build/VaporwaveEndless3D.ipa` and installs it on the phone. It then says whether each step worked. The full build output goes to `build.log`, and the install result to `install.log`, in the iCloud Drive folder `macos-logs/vaporwave-endless-3d`.
+The script gets the latest code, builds the Go core, generates the Xcode project, builds and signs the app and packs it as `ios/build/VaporwaveEndless3D.ipa`. It then asks you to unlock the phone and press Enter, installs the app, and asks again if that fails. It says whether each step worked. The full build output goes to `build.log`, and the install result to `install.log`, in the iCloud Drive folder `macos-logs/vaporwave-endless-3d`.
 
+- When the app is already built from the same source, the build is skipped and the script goes straight to installing. It still builds when the signature has 2 days or less left. To build anyway: `VE3D_REBUILD=1 sh scripts/mac-build.sh`
 - The phone is found by name, `jphone` by default. For another phone: `VE3D_PHONE="My iPhone" sh scripts/mac-build.sh`
 - The signing team is read from the "Apple Development" certificate in the Mac's keychain. To name it yourself: `VE3D_TEAM=ABCDE12345 sh scripts/mac-build.sh`
 - An app signed with a free Apple ID stops opening after 7 days. Run the script again to renew it; settings on the phone are kept.
@@ -298,16 +301,17 @@ Every push builds the Go core for iOS and compiles the app for the simulator on 
 
 ## How this is tested
 
-The automated checks run with one command: `go test -run 'TestMetalShaders|TestMobileFacade' .`
+The automated checks run with two commands: `go test -run 'TestMetalShaders|TestMobileFacade' .` and `sh tests/mac-build-test.sh`
 
 | Check | What it is | What it shows | Kept in the project? |
 | :- | :- | :- | :- |
 | `TestMetalShaders` | Generates the Metal shaders from the OpenGL ones again and compares them with `ios/App/Shaders.metal` | That the committed Metal shaders match the OpenGL ones they come from. It does not show that they compile or look right on a phone. | Yes |
 | `TestMobileFacade` | Drives the part of the Go core that the app calls (`mobile.go`) without a screen | That the frame data, the geometry, the audio level and the on-screen text it produces are sane (right sizes, nothing empty, no clipping). It does not look at the picture or listen to the sound. | Yes |
 | Automatic build | On every push, GitHub Actions runs `go vet` and the two tests above, builds the Go core for iOS and compiles the app for the simulator on a macOS runner | That the Go and Swift code compiles and the two tests pass. The app is not started, so it does not show that it works. | Yes |
+| `tests/mac-build-test.sh` | Runs the build script in a throwaway folder with stand-ins for Xcode, Go and the phone | When the script builds, when it skips the build, and that it asks for the phone to be unlocked and tries again. It does not build or install anything, so it does not show that the real Mac tools behave as the stand-ins do. It is run by hand, not by the automatic build. Last run by Claude on Windows on 10 December 2026. | Yes |
 | By hand | I build with `scripts/mac-build.sh` on my Mac and use the app on my iPhone | On 2 December 2026 the app, with its new icon, was installed and ran on my iPhone. That was a look at the running app, not a check of each control. | No |
 
-The Swift code and the build script were written by the AI on machines that cannot compile or run them. They count as working only because of the simulator build and my run on the phone above.
+The Swift code and the build script were written by the AI on machines that cannot compile or run them. They count as working only because of the simulator build and my run on the phone above. The unlock prompt and the build skipping were added to the script on 10 December 2026 and have not been run on a Mac yet, so they are a best guess until then.
 
 ## How this was made
 
