@@ -81,8 +81,8 @@ How this list works:
 |  | **R013** The Quest version shall run in the Meta Quest Browser in VR, with head tracking and controllers and nothing to install. #quest #vr | I wanted to be inside the scenes and look around, not watch them on a flat screen. |  |
 |  | **R014** The Quest version shall be reachable at a public web link that is updated on every push. #quest | It is a demo. It will become a sideloaded app later. |  |
 |  | **R015** Every push shall be built automatically for the version on its branch, so that compile errors show up without my building it. #build | To catch mistakes early: the AI writes code it cannot always compile, and an automatic build shows at once if something broke. |  |
-| ✓ | **R016** The Mac build script shall ask for the iPhone to be unlocked at the point where it installs the app. #ios #build | The build takes minutes and the phone locks in the meantime, so I can walk away and be told when to unlock it. || 10 December 2026: I ran the script on my Mac; it asked me to unlock the phone, and the app installed. |
-| ✓ | **R017** The Mac build script shall skip the build when the app is already built from the same source. #ios #build | When only the install failed, I want to try it again without building again. || 10 December 2026: I ran it again on my Mac without changing anything, and it skipped the build. |
+| ✓ | **R016** The Mac build script shall ask for the iPhone to be unlocked at the point where it installs the app. #ios #build | The build takes minutes and the phone locks in the meantime, so I can walk away and be told when to unlock it. | 10 December 2026: I ran the script on my Mac; it asked me to unlock the phone, and the app installed. |
+| ✓ | **R017** The Mac build script shall skip the build when the app is already built from the same source. #ios #build | When only the install failed, I want to try it again without building again. | 10 December 2026: I ran it again on my Mac without changing anything, and it skipped the build. |
 
 ## Block diagram
 
