@@ -311,7 +311,7 @@ The automated checks run with two commands: `go test -run 'TestMetalShaders|Test
 | `tests/mac-build-test.sh` | Runs the build script in a throwaway folder with stand-ins for Xcode, Go and the phone | When the script builds, when it skips the build, and that it asks for the phone to be unlocked and tries again. It does not build or install anything, so it does not show that the real Mac tools behave as the stand-ins do. It is run by hand, not by the automatic build. Last run by Claude on Windows on 10 December 2026. | Yes |
 | By hand | I build with `scripts/mac-build.sh` on my Mac and use the app on my iPhone | On 2 December 2026 the app, with its new icon, was installed and ran on my iPhone. That was a look at the running app, not a check of each control. | No |
 
-The Swift code and the build script were written by the AI on machines that cannot compile or run them. They count as working only because of the simulator build and my run on the phone above. The unlock prompt and the build skipping were added to the script on 10 December 2026 and have not been run on a Mac yet, so they are a best guess until then.
+The Swift code and the build script were written by the AI on machines that cannot compile or run them. They count as working only because of the simulator build and my run on the phone above. The unlock prompt and the build skipping were added on 10 December 2026. The unlock prompt has appeared on my Mac; the build skipping has not been seen working there yet, so it is a best guess until then.
 
 ## How this was made
 
