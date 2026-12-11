@@ -82,7 +82,7 @@ The AInotes folder is usually NOT the folder you are working in. All of the user
    ```
 
    - The script counts the tokens in the Claude Code sessions saved for the project on this computer, adds them to `usage/<ProjectName>.json`, and rewrites the block so it is the last thing in the file. It finds and moves the block itself, so add your entry at the end of the file as usual, even though that puts it after the old block.
-   - The same run rewrites the table of all projects in the `## Summary` section of the AInotes `README.md`, below the screenshot (every project's tokens, cost and worst-case CO2, and the date of the run). Never edit that table by hand either.
+   - The same run rewrites the tables of all projects (all usage, and since the first day of this month) in the `## Summary` section of the AInotes `README.md`, below the screenshot (every project's tokens, cost, worst-case CO2 and how far that CO2 would take a Ford Focus RS, a train passenger and a flight passenger, and the date of the run). Never edit that table by hand either.
    - The block is the one part of a note that is rewritten. It has one set of numbers; do not add a second summary or keep old totals.
    - If the script cannot run (no Python, a cloud session, the sessions folder is not reachable), leave the existing block as it is and say so in your report.
 
@@ -101,12 +101,20 @@ The AInotes folder is usually NOT the folder you are working in. All of the user
 
 9. **Report in two or three lines:** which file, whether it was created or appended to, and whether the push went through.
 
-## Keep this skill installed in every project
+## Keep every copy of this skill the same
 
-The user wants "make an AInote" to work from Claude Code in VS Code in each project they work on. Every time you make a note for a project, also check that project's folder:
+The copy in AInotes (`skill/ainote/`) is the master. Change the skill there, never in a project and never in `~/.claude`. There are copies in `~/.claude/skills/ainote` on each computer and in `<project>/.claude/skills/ainote` in every project, so "make an AInote" works wherever a project is opened. One script keeps them all the same as the master. Run it from the AInotes folder:
 
-- If `<project>/.claude/skills/ainote/SKILL.md` is missing, copy `skill/ainote/SKILL.md` from the AInotes folder to that path.
-- If it exists but differs from the copy in AInotes, replace it with the AInotes copy. The copy in AInotes is the master; change the skill there, never in a project.
-- Do this without being asked, and mention it in your report. Do not commit it in the project's own repository unless the user asks.
+```
+py -3 app/sync_skill.py          (Windows)
+python3 app/sync_skill.py        (Mac or Linux)
+```
 
-Do the same when the user asks you to add the skill to a project, or when you start work in a project that has an AInotes note but no skill file.
+- It replaces every copy that differs from the master and gives a copy to a project that has none. Where a project keeps its copy in git, it commits that folder only, leaving any other work in the project alone, and pushes. Where the copy is not in git, it is updated and left as it is.
+- Run it every time you make a note, after pushing the note, without being asked. It does nothing when the copies are already the same.
+- Run it in the same turn whenever you change the master, after committing and pushing the change in AInotes.
+- Never copy the skill by hand, and never edit a copy.
+- Its commits in other projects need no note of their own. Each one is listed in that project's next entry like any other commit.
+- If it reports that the claude.ai upload is out of date, tell the user. That copy cannot be changed from here; they upload `skill/ainote/SKILL.md` again on claude.ai.
+- `py -3 app/sync_skill.py --check` only reports and changes nothing.
+- Mention in your report what it changed, or that something could not be committed or pushed. If the script cannot run (no Python, a cloud session), say so and leave the copies as they are.
