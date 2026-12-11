@@ -58,6 +58,10 @@ How this list works:
 - The list covers all three versions and is the same on every branch. The hashtags `#windows`, `#ios` and `#quest` mark requirements for one version only.
 - This list was drafted on 8 December 2026 from what the project already does. I gave the rationales the same day. R016 and R017 were ticked on 10 December 2026.
 
+![A chart of the requirements over time: from none on 16 November 2026 to 17 on 10 December 2026, of which 2 are checked and 15 are not checked yet](docs/requirements-chart.svg)
+
+The chart is drawn by a script from every committed version of this README. The script is shared by all my projects and is not kept in this repo. Its total is the requirements still wanted: a deprecated requirement leaves the total and is counted on a line of its own.
+
 | State | Mark | Requirements |
 | :- | :-: | -: |
 | Checked | ✓ | 2 |
