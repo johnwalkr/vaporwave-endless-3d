@@ -91,13 +91,21 @@ The AInotes folder is usually NOT the folder you are working in. All of the user
    ```
    git pull --ff-only origin main
    git add <the note file> usage/<ProjectName>.json README.md
-   git commit -m "Add <ProjectName> note"      (or "Update <ProjectName> note")
+   git commit -m "Add <ProjectName> note" -- <the note file> usage/<ProjectName>.json README.md
+                                               (or "Update <ProjectName> note")
    git push origin main
    ```
 
    - Commit only the note file you touched, its `usage/<ProjectName>.json` (if the script wrote one) and `README.md` (the script rewrites its table of all projects). If the folder has other uncommitted changes, leave them and mention them.
    - In a cloud session the device shell has no GitHub credentials and git cannot remove its lock files until the user allows deletion in the folder. Request delete permission for the AInotes folder, commit there, then relay the push through a clone you can push from (bundle the new commits across, push, and set `refs/remotes/origin/main` in the folder to the pushed commit).
-   - If the push cannot be done, leave the commit in place and tell the user the push is pending.
+   - **Another session may be saving a note in this folder at the same moment.** All sessions on a computer share the one AInotes folder, so expect it and work around it:
+     - Name your files after `--` in the commit command, as shown. The commit then holds those files only, even when another session has added files of its own in between. Never use `git commit -a` or `git add -A` here.
+     - If the pull stops because the folder has uncommitted changes that are not yours ("cannot fast-forward your working tree", "would be overwritten"), they belong to the other session. Do not stash, reset or commit them. Wait about ten seconds and pull again, up to three times. If it still stops, go on without the pull.
+     - If a git command fails on a lock ("cannot lock ref", "index.lock", "another git process"), wait about ten seconds and run the same command again, up to three times. Never delete a lock file.
+     - If the push is refused because GitHub has commits you do not have, pull and push again, up to three times.
+     - If `README.md` shows changes you did not expect, the other session's run of the script rewrote the table. That is fine: commit it as it is. The table is rebuilt in full on every run.
+     - Say in your report if you had to wait or retry.
+   - If the push still cannot be done, leave the commit in place and tell the user the push is pending.
 
 9. **Report in two or three lines:** which file, whether it was created or appended to, and whether the push went through.
 
