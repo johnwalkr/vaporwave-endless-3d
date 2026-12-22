@@ -23,25 +23,25 @@
 <text class="t2" x="36" y="126.0" font-size="11" text-anchor="end">15</text>
 <line class="grid" x1="44" x2="490" y1="64.0" y2="64.0" stroke-width="1"/>
 <text class="t2" x="36" y="68.0" font-size="11" text-anchor="end">20</text>
-<path class="unchecked" d="M46.9,296.0 L452.1,296.0 L452.1,122.0 L474.0,122.0 L474.0,98.8 L474.4,98.8 L474.4,98.8 L490.0,98.8 L490.0,272.8 L474.4,272.8 L474.4,296.0 L474.0,296.0 L474.0,296.0 L452.1,296.0 L452.1,296.0 L46.9,296.0Z"/>
-<path class="partly" d="M46.9,296.0 L452.1,296.0 L452.1,296.0 L474.0,296.0 L474.0,296.0 L474.4,296.0 L474.4,272.8 L490.0,272.8 L490.0,272.8 L474.4,272.8 L474.4,296.0 L474.0,296.0 L474.0,296.0 L452.1,296.0 L452.1,296.0 L46.9,296.0Z"/>
-<path class="checked" d="M46.9,296.0 L452.1,296.0 L452.1,296.0 L474.0,296.0 L474.0,296.0 L474.4,296.0 L474.4,272.8 L490.0,272.8 L490.0,296.0 L44.0,296.0Z"/>
-<path class="gap" stroke-width="2" d="M46.9,296.0 L452.1,296.0 L452.1,296.0 L474.0,296.0 L474.0,296.0 L474.4,296.0 L474.4,272.8 L490.0,272.8"/>
-<path class="gap" stroke-width="2" d="M46.9,296.0 L452.1,296.0 L452.1,296.0 L474.0,296.0 L474.0,296.0 L474.4,296.0 L474.4,272.8 L490.0,272.8"/>
+<path class="unchecked" d="M46.7,296.0 L421.9,296.0 L421.9,122.0 L442.2,122.0 L442.2,98.8 L442.5,98.8 L442.5,98.8 L490.0,98.8 L490.0,272.8 L442.5,272.8 L442.5,296.0 L442.2,296.0 L442.2,296.0 L421.9,296.0 L421.9,296.0 L46.7,296.0Z"/>
+<path class="partly" d="M46.7,296.0 L421.9,296.0 L421.9,296.0 L442.2,296.0 L442.2,296.0 L442.5,296.0 L442.5,272.8 L490.0,272.8 L490.0,272.8 L442.5,272.8 L442.5,296.0 L442.2,296.0 L442.2,296.0 L421.9,296.0 L421.9,296.0 L46.7,296.0Z"/>
+<path class="checked" d="M46.7,296.0 L421.9,296.0 L421.9,296.0 L442.2,296.0 L442.2,296.0 L442.5,296.0 L442.5,272.8 L490.0,272.8 L490.0,296.0 L44.0,296.0Z"/>
+<path class="gap" stroke-width="2" d="M46.7,296.0 L421.9,296.0 L421.9,296.0 L442.2,296.0 L442.2,296.0 L442.5,296.0 L442.5,272.8 L490.0,272.8"/>
+<path class="gap" stroke-width="2" d="M46.7,296.0 L421.9,296.0 L421.9,296.0 L442.2,296.0 L442.2,296.0 L442.5,296.0 L442.5,272.8 L490.0,272.8"/>
 <line class="axis" x1="44.0" x2="44.0" y1="296" y2="300" stroke-width="1"/>
 <text class="t2" x="44.0" y="314" font-size="11">16 Nov</text>
-<line class="axis" x1="115.4" x2="115.4" y1="296" y2="300" stroke-width="1"/>
-<text class="t2" x="115.4" y="314" font-size="11">20 Nov</text>
-<line class="axis" x1="186.7" x2="186.7" y1="296" y2="300" stroke-width="1"/>
-<text class="t2" x="186.7" y="314" font-size="11">24 Nov</text>
-<line class="axis" x1="258.1" x2="258.1" y1="296" y2="300" stroke-width="1"/>
-<text class="t2" x="258.1" y="314" font-size="11">28 Nov</text>
-<line class="axis" x1="329.4" x2="329.4" y1="296" y2="300" stroke-width="1"/>
-<text class="t2" x="329.4" y="314" font-size="11">2 Dec</text>
-<line class="axis" x1="400.8" x2="400.8" y1="296" y2="300" stroke-width="1"/>
-<text class="t2" x="400.8" y="314" font-size="11">6 Dec</text>
-<line class="axis" x1="472.2" x2="472.2" y1="296" y2="300" stroke-width="1"/>
-<text class="t2" x="472.2" y="314" font-size="11">10 Dec</text>
+<line class="axis" x1="110.1" x2="110.1" y1="296" y2="300" stroke-width="1"/>
+<text class="t2" x="110.1" y="314" font-size="11">20 Nov</text>
+<line class="axis" x1="176.1" x2="176.1" y1="296" y2="300" stroke-width="1"/>
+<text class="t2" x="176.1" y="314" font-size="11">24 Nov</text>
+<line class="axis" x1="242.2" x2="242.2" y1="296" y2="300" stroke-width="1"/>
+<text class="t2" x="242.2" y="314" font-size="11">28 Nov</text>
+<line class="axis" x1="308.3" x2="308.3" y1="296" y2="300" stroke-width="1"/>
+<text class="t2" x="308.3" y="314" font-size="11">2 Dec</text>
+<line class="axis" x1="374.4" x2="374.4" y1="296" y2="300" stroke-width="1"/>
+<text class="t2" x="374.4" y="314" font-size="11">6 Dec</text>
+<line class="axis" x1="440.4" x2="440.4" y1="296" y2="300" stroke-width="1"/>
+<text class="t2" x="440.4" y="314" font-size="11">10 Dec</text>
 <text class="t1" x="498.0" y="189.8" font-size="12">Not checked yet <tspan font-weight="600">15</tspan></text>
 <text class="t1" x="498.0" y="288.4" font-size="12">Checked <tspan font-weight="600">2</tspan></text>
 <text class="t2" x="498.0" y="90.8" font-size="11">17 still wanted</text>
