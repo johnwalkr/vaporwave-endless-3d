@@ -20,6 +20,7 @@ The AInotes folder is usually NOT the folder you are working in. All of the user
 1. **Reach the folder.**
    - Running on the user's own computer (VS Code, a terminal): use the folder above directly.
    - Running in a cloud session linked to their PC: use the device shell, where the folder is mounted at `$HOME/mnt/AInotes`. If it is not connected, request access to the `AInotes` folder next to the project folder.
+   - Running in an online session (a claude.ai project thread) with GitHub access: attach the repository `AInotes` of the user's GitHub account with push access and work in a clone of it, instead of the folder on the PC. Run the scripts there. The PC gets the note with its next pull.
    - If you cannot reach it at all, say so and give the note text in the reply so nothing is lost.
 
 2. **Work out the project name.** Use the name of the project in this conversation: the repo or workspace folder name, or the name the user uses for it. Write it in PascalCase with no spaces (`cm5-carrier` becomes `CM5Carrier`, "motor control" becomes `MotorControl`). If you cannot tell which project this is, ask one short question.
@@ -83,8 +84,24 @@ The AInotes folder is usually NOT the folder you are working in. All of the user
 
    - The script counts the tokens in the Claude Code sessions saved for the project on this computer, adds them to `usage/<ProjectName>.json`, and rewrites the block so it is the last thing in the file. It finds and moves the block itself, so add your entry at the end of the file as usual, even though that puts it after the old block.
    - The same run rewrites the tables of all projects (all usage, and since the first day of this month) in the `## Summary` section of the AInotes `README.md`, below the screenshot (every project's tokens, cost, worst-case CO2 and how far that CO2 would take a Ford Focus RS, a train passenger and a flight passenger, and the date of the run). Never edit that table by hand either.
+   - **In an online session** (a claude.ai project thread or cloud session) nothing is saved on a computer, so hand the script the session's own totals. Get them with the `get_session` tool of claude-code-remote: once without an ID for this session, and once with this session's `parent_session_id` for the project's main chat, if it has one. The totals are in `external_metadata.usage`; the model is `external_metadata.last_served_model`. Never estimate them and never add them up from messages. Write them to a file outside the AInotes folder, with today's date in the user's timezone:
+
+     ```json
+     [{"session": "session_...", "model": "claude-opus-5-6", "day": "yyyy-mm-dd",
+       "usage": {"input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0, "cache_write_tokens": 0}}]
+     ```
+
+     then run this in place of the command above. It records them and updates the block:
+
+     ```
+     python3 app/usage.py --online <the note file> <that file>
+     ```
+
+     - The totals run from the start of the session, so record them again at every note: only the increase is added, and it counts for the day given. Tokens used after the last note of a session are not counted.
+     - If the figures cannot be read, or the script refuses them, record nothing and say so in your report.
+     - In a clone the script leaves the README's tables alone, because the project folders are not there. The next run on the PC includes these tokens in them.
    - The block is the one part of a note that is rewritten. It has one set of numbers; do not add a second summary or keep old totals.
-   - If the script cannot run (no Python, a cloud session, the sessions folder is not reachable), leave the existing block as it is and say so in your report.
+   - If the script cannot run (no Python, the online totals cannot be read, the sessions folder is not reachable), leave the existing block as it is and say so in your report.
 
 8. **Commit and push, without being asked.** In the AInotes folder:
 
