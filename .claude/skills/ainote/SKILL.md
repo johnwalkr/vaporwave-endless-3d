@@ -9,11 +9,11 @@ The user keeps one markdown note per project in a folder called AInotes. Each no
 
 ## Where the notes live
 
-- Folder: `../AInotes`, the folder called `AInotes` next to the project folder.
+- Folder: `../AInotes`, the folder called `AInotes` next to the project folder. When the project is inside a folder, such as `windows-utilities/fanmon`, it is one level further up: `../../AInotes`. Use the one that exists.
 - It is a git repository. Remote `origin` is a private repo, branch `main`.
 - `README.md` in that folder states the rules. Read it first; if it disagrees with this skill, follow the README.
 
-The AInotes folder is usually NOT the folder you are working in. All of the user's projects live side by side in one folder, so from a project it is the sibling folder `../AInotes`. When you are not in a project folder, it is in the folder that holds all the user's projects. Never create an `AInotes` folder inside the project, and don't search Google Drive or other places for it. The project you are working on lives elsewhere; the note about it goes in AInotes.
+The AInotes folder is usually NOT the folder you are working in. All of the user's projects live in one folder, some of them grouped in folders inside it, and `AInotes` is directly in that one folder. When you are not in a project folder, it is in the folder that holds all the user's projects. Never create an `AInotes` folder inside the project, and don't search Google Drive or other places for it. The project you are working on lives elsewhere; the note about it goes in AInotes.
 
 ## Steps
 
